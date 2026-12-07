@@ -1,3 +1,7 @@
+// 上一個頁面的網址（站內換頁時才有），給「返回原處」用
+let previous = null;
+export const previousHash = () => previous;
+
 export class Router {
   constructor(defaultRoute = '#/home') {
     this.routes = {};
@@ -10,7 +14,10 @@ export class Router {
   }
 
   init() {
-    window.addEventListener('hashchange', () => this.loadRoute());
+    window.addEventListener('hashchange', (e) => {
+      previous = new URL(e.oldURL).hash || null;
+      this.loadRoute();
+    });
     this.loadRoute();
   }
 

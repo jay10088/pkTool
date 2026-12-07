@@ -90,7 +90,7 @@ export async function pokemonIdOf(name) {
 /**
  * pokemon id → 顯示用資訊：{ id, speciesId, name（繁中物種名）, formName?（繁中形態名）, enName, types,
  *   abilities, stats, showdownId, varieties }
- * types 為 [{ id, name, icon }]；abilities 為 [{ name, hidden }]；stats 為 { hp, attack, … } 種族值
+ * types 為 [{ id, name, icon }]；abilities 為 [{ slug, name, hidden }]；stats 為 { hp, attack, … } 種族值
  */
 const pokemonInfoCache = new Map();
 export function pokemonInfo(id) {
@@ -103,6 +103,7 @@ export function pokemonInfo(id) {
         pokemon.id !== speciesId ? getPokemonForm(idFromUrl(pokemon.forms[0].url)) : null,
         Promise.all(pokemon.types.map((t) => typeInfo(t.type.name))),
         Promise.all(pokemon.abilities.map(async (a) => ({
+          slug: a.ability.name,
           name: localName((await get(a.ability.url)).names, a.ability.name),
           hidden: a.is_hidden,
         }))),

@@ -16,7 +16,7 @@ import {
 // 功能入口：新增功能時在這裡加一筆，並建立 js/modules/battle/{id}.js
 const FEATURES = [
   { id: 'dex', title: '圖鑑', desc: '種族值・配點計算・相剋', icon: '📖' },
-  { id: 'teams', title: '大賽隊伍', desc: '線上賽事前段隊伍', icon: '🏆', href: '#/teams/events' },
+  { id: 'teams', title: '大賽隊伍', desc: '線上賽事前段隊伍', icon: '🏆', href: '#/battle/events' },
   { id: 'speed', title: '速度線', desc: '速度排序・順風・戲法空間', icon: '⚡' },
 ];
 

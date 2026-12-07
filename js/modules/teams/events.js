@@ -1,6 +1,7 @@
 // 大賽隊伍：Limitless 線上賽事的公開隊伍。
 //   #/teams/events        賽事清單（依規則篩選）
 //   #/teams/events/{id}   某場賽事的名次與隊伍（可瀏覽配置、複製、加入我的隊伍）
+// 對戰資料也從 #/battle/events 開啟同一頁；home 是所屬板塊，返回鍵與連結都留在該板塊內。
 import { renderPage } from '../../core/layout.js';
 import { loadTournaments, loadTournamentDetails, loadStandings, tournamentUrl } from '../../core/tournaments.js';
 import { limitlessCredit } from '../../core/credits.js';
@@ -11,15 +12,15 @@ import { teamCardHtml, fillSprites, bindTeamCards } from './team-card.js';
 const REG_KEY = 'teams-events-regulation';
 const STEP = 24;
 
-export default function ([id] = []) {
-  if (id) renderStandings(id);
-  else renderList();
+export default function ([id] = [], { home = '#/teams' } = {}) {
+  if (id) renderStandings(id, home);
+  else renderList(home);
 }
 
-async function renderList() {
+async function renderList(home) {
   const page = renderPage({
     title: '大賽隊伍',
-    back: '#/teams',
+    back: home,
     content: `
       <div class="reg-filter" data-ref="regs"></div>
       <p class="rank-status" data-ref="status">載入賽事…</p>
@@ -44,7 +45,7 @@ async function renderList() {
     const list = data.tournaments.filter((t) => t.regulation === reg);
     $('status').textContent = list.length ? `${list.length} 場` : '這個規則還沒有賽事';
     $('list').innerHTML = list.map((t) => `
-      <li><a class="tour-row" href="#/teams/events/${t.id}">
+      <li><a class="tour-row" href="${home}/events/${t.id}">
         <span class="tour-name">${esc(t.name)}</span>
         <span class="tour-meta">${dateText(t.date)}・${t.players} 人</span>
       </a></li>`).join('');
@@ -59,10 +60,10 @@ async function renderList() {
   render();
 }
 
-async function renderStandings(id) {
+async function renderStandings(id, home) {
   const page = renderPage({
     title: '大賽隊伍',
-    back: '#/teams/events',
+    back: `${home}/events`,
     content: `
       <header class="tour-head" data-ref="head"><p class="placeholder">載入中…</p></header>
       <div class="tcard-grid" data-ref="list"></div>

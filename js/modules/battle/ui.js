@@ -56,11 +56,26 @@ export function usageBar(pct) {
 }
 
 /** 資料卡：標題列（右側可放數量），內容 */
+// 專欄卡片：點標題列可收起／展開，收起的狀態依標題記在 localStorage（換頁、重開都保留）。
+// 標題「・」之後的變動部分（例如賽事名稱）不算在記憶的名稱內。
+const COLLAPSED_KEY = 'bcard-collapsed';
+const collapsed = new Set(AppStorage.get(COLLAPSED_KEY) || []);
+const cardKey = (title) => title.replace(/<[^>]*>/g, '').split('・')[0].trim();
+
+document.addEventListener('toggle', (e) => {
+  const card = e.target;
+  if (!(card instanceof HTMLDetailsElement) || !card.classList.contains('bcard')) return;
+  if (card.open) collapsed.delete(card.dataset.key);
+  else collapsed.add(card.dataset.key);
+  AppStorage.set(COLLAPSED_KEY, [...collapsed]);
+}, true);
+
 export function cardHtml(title, body, { count = '', className = '' } = {}) {
-  return `<section class="bcard ${className}">
-    <header class="bcard-head"><h3>${title}</h3>${count ? `<span>${count}</span>` : ''}</header>
+  const key = cardKey(title);
+  return `<details class="bcard ${className}" data-key="${esc(key)}"${collapsed.has(key) ? '' : ' open'}>
+    <summary class="bcard-head"><h3>${title}</h3><span class="bcard-count">${count}</span><i class="bcard-arrow" aria-hidden="true"></i></summary>
     <div class="bcard-body">${body}</div>
-  </section>`;
+  </details>`;
 }
 
 export const dateText = (d) => (d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : '');

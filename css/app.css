@@ -1344,11 +1344,39 @@ tr.is-top .col-rank {
 
 .bcard-head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
   padding: 10px 14px;
   background: var(--primary-dark);
   color: #fff;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.bcard-head::-webkit-details-marker {
+  display: none;
+}
+
+.bcard-head h3 {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 收合箭頭：展開時朝上，收起時朝下 */
+.bcard-arrow {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.15s;
+  opacity: 0.85;
+}
+
+.bcard[open] > .bcard-head .bcard-arrow {
+  transform: translateY(2px) rotate(-135deg);
 }
 
 .bcard-head h3 {
@@ -1967,6 +1995,56 @@ tr.is-top .col-rank {
 .speed-table td.is-key {
   font-weight: 800;
   color: var(--primary-dark);
+}
+
+/* 狀態文字與「列表／同速分組」切換 */
+.speed-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 同速分組：同一種族值的寶可夢圖示排在同一格 */
+.speed-group .speed-base {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.speed-mons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-width: 120px;
+}
+
+.speed-mons img {
+  display: block;
+}
+
+/* 戲法空間、特性兩個開關放在一起 */
+.speed-chips {
+  display: flex;
+  gap: 8px;
+}
+
+/* 特性條件成立時的速度列 */
+.speed-table tr.is-ability td {
+  background: var(--bg);
+}
+
+.speed-ability {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: normal;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.speed-mine .speed-ability {
+  display: inline;
+  margin-left: 6px;
 }
 
 .speed-marker td {

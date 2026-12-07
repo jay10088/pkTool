@@ -2,6 +2,7 @@
 //   圖鑑資料：能力值計算（能力點數＋性格）、特性說明、屬性相剋、身高體重
 //   對戰統計：天梯的持有物、特性、招式、配點、性格、常見隊友，以及大賽同隊率
 import { renderPage } from '../../core/layout.js';
+import { previousHash } from '../../core/router.js';
 import {
   get, getPokemon, localName, spriteUrl,
 } from '../../core/pokeapi.js';
@@ -24,6 +25,15 @@ const BAR_MAX = 350; // 能力值長條滿格（Lv.50 最高約 340）
 // 不列入形態切換的樣子（極巨化、頭目、帽子皮卡丘等，與 forms.js 的排除規則一致）
 const HIDDEN_VARIETY = /-(gmax|totem)(-|$)|-cap$|-starter$|-power-construct$|-(rock-star|belle|pop-star|phd|libre|cosplay)$/;
 
+// 返回鍵回到進入寶可夢頁之前的頁面（排行、圖鑑、推薦隊伍、速度線…）；
+// 在寶可夢頁之間切換分頁、形態、上下一隻都不算，重新整理後沿用 sessionStorage 記住的來源。
+const ORIGIN_KEY = 'battle-mon-origin';
+function backTarget() {
+  const prev = previousHash();
+  if (prev && !prev.startsWith('#/battle/mon/')) sessionStorage.setItem(ORIGIN_KEY, prev);
+  return sessionStorage.getItem(ORIGIN_KEY) || '#/battle';
+}
+
 const TABS = [
   { id: 'dex', label: '圖鑑資料' },
   { id: 'stats', label: '對戰統計' },
@@ -32,7 +42,7 @@ const TABS = [
 export default async function ([idParam, tabParam] = []) {
   const id = Number(idParam);
   let tab = TABS.some((t) => t.id === tabParam) ? tabParam : 'dex';
-  const page = renderPage({ title: '對戰資料', back: '#/battle' });
+  const page = renderPage({ title: '對戰資料', back: backTarget() });
   page.innerHTML = '<p class="placeholder">載入中…</p>';
 
   let info, pokemon, abilities, varieties, neighbors, megaStone;
