@@ -4,6 +4,7 @@ import { boards } from './modules/registry.js';
 const router = new Router('#/home');
 router.addRoute('#/home', 'home');
 boards.forEach((b) => router.addRoute(`#/${b.id}`, b.file));
+router.addRoute('#/about', 'about');
 router.init();
 
 // 註冊 Service Worker（離線快取 / 可安裝）

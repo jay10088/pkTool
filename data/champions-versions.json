@@ -1,5 +1,7 @@
 {
   "source": "https://wiki.52poke.com/zh-hant/%E5%AF%B6%E5%8F%AF%E5%A4%A2%E5%88%97%E8%A1%A8%EF%BC%88Champions%EF%BC%89",
+  "license": "CC BY-NC-SA 3.0（https://creativecommons.org/licenses/by-nc-sa/3.0/）",
+  "attribution": "神奇寶貝百科（52poke Wiki）「寶可夢列表（Champions）」；本檔僅擷取其中的全國編號、形態與加入版本",
   "updatedAt": "2026-12-07",
   "entries": [
     {
@@ -8,9 +10,27 @@
       "version": "1.0.2"
     },
     {
+      "dex": 3,
+      "form": "超級妙蛙花",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 6,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 6,
+      "form": "超級噴火龍Ｘ",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
+      "dex": 6,
+      "form": "超級噴火龍Ｙ",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 9,
@@ -18,14 +38,32 @@
       "version": "1.0.2"
     },
     {
+      "dex": 9,
+      "form": "超級水箭龜",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 15,
       "form": "",
       "version": "1.0.2"
     },
     {
+      "dex": 15,
+      "form": "超級大針蜂",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 18,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 18,
+      "form": "超級大比鳥",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 24,
@@ -44,6 +82,18 @@
     },
     {
       "dex": 26,
+      "form": "超級雷丘Ｘ",
+      "version": "1.10",
+      "mega": true
+    },
+    {
+      "dex": 26,
+      "form": "超級雷丘Ｙ",
+      "version": "1.10",
+      "mega": true
+    },
+    {
+      "dex": 26,
       "form": "阿羅拉的樣子",
       "version": "1.0.2"
     },
@@ -51,6 +101,12 @@
       "dex": 36,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 36,
+      "form": "超級皮可西",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 38,
@@ -98,6 +154,12 @@
       "version": "1.0.2"
     },
     {
+      "dex": 65,
+      "form": "超級胡地",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 68,
       "form": "",
       "version": "1.0.2"
@@ -108,9 +170,21 @@
       "version": "1.0.2"
     },
     {
+      "dex": 71,
+      "form": "超級大食花",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 80,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 80,
+      "form": "超級呆殼獸",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 80,
@@ -128,14 +202,32 @@
       "version": "1.0.2"
     },
     {
+      "dex": 94,
+      "form": "超級耿鬼",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 115,
       "form": "",
       "version": "1.0.2"
     },
     {
+      "dex": 115,
+      "form": "超級袋獸",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 121,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 121,
+      "form": "超級寶石海星",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 122,
@@ -146,6 +238,12 @@
       "dex": 127,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 127,
+      "form": "超級凱羅斯",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 128,
@@ -173,6 +271,12 @@
       "version": "1.0.2"
     },
     {
+      "dex": 130,
+      "form": "超級暴鯉龍",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 132,
       "form": "",
       "version": "1.0.2"
@@ -198,6 +302,12 @@
       "version": "1.0.2"
     },
     {
+      "dex": 142,
+      "form": "超級化石翼龍",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 143,
       "form": "",
       "version": "1.0.2"
@@ -208,9 +318,21 @@
       "version": "1.0.2"
     },
     {
+      "dex": 149,
+      "form": "超級快龍",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 154,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 154,
+      "form": "超級大竺葵",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 157,
@@ -228,6 +350,12 @@
       "version": "1.0.2"
     },
     {
+      "dex": 160,
+      "form": "超級大力鱷",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 168,
       "form": "",
       "version": "1.0.2"
@@ -236,6 +364,12 @@
       "dex": 181,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 181,
+      "form": "超級電龍",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 184,
@@ -278,6 +412,12 @@
       "version": "1.0.2"
     },
     {
+      "dex": 208,
+      "form": "超級大鋼蛇",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 211,
       "form": "",
       "version": "1.10"
@@ -288,9 +428,21 @@
       "version": "1.0.2"
     },
     {
+      "dex": 212,
+      "form": "超級巨鉗螳螂",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 214,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 214,
+      "form": "超級赫拉克羅斯",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 227,
@@ -298,9 +450,21 @@
       "version": "1.0.2"
     },
     {
+      "dex": 227,
+      "form": "超級盔甲鳥",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 229,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 229,
+      "form": "超級黑魯加",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 248,
@@ -308,9 +472,21 @@
       "version": "1.0.2"
     },
     {
+      "dex": 248,
+      "form": "超級班基拉斯",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 254,
       "form": "",
       "version": "1.10"
+    },
+    {
+      "dex": 254,
+      "form": "超級蜥蜴王",
+      "version": "1.10",
+      "mega": true
     },
     {
       "dex": 257,
@@ -318,9 +494,21 @@
       "version": "1.10"
     },
     {
+      "dex": 257,
+      "form": "超級火焰雞",
+      "version": "1.10",
+      "mega": true
+    },
+    {
       "dex": 260,
       "form": "",
       "version": "1.10"
+    },
+    {
+      "dex": 260,
+      "form": "超級巨沼怪",
+      "version": "1.10",
+      "mega": true
     },
     {
       "dex": 279,
@@ -333,9 +521,21 @@
       "version": "1.0.2"
     },
     {
+      "dex": 282,
+      "form": "超級沙奈朵",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 302,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 302,
+      "form": "超級勾魂眼",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 303,
@@ -343,9 +543,21 @@
       "version": "1.10"
     },
     {
+      "dex": 303,
+      "form": "超級大嘴娃",
+      "version": "1.10",
+      "mega": true
+    },
+    {
       "dex": 306,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 306,
+      "form": "超級波士可多拉",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 308,
@@ -353,9 +565,21 @@
       "version": "1.0.2"
     },
     {
+      "dex": 308,
+      "form": "超級恰雷姆",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 310,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 310,
+      "form": "超級雷電獸",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 317,
@@ -368,9 +592,21 @@
       "version": "1.0.2"
     },
     {
+      "dex": 319,
+      "form": "超級巨牙鯊",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 323,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 323,
+      "form": "超級噴火駝",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 324,
@@ -391,6 +627,12 @@
       "dex": 334,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 334,
+      "form": "超級七夕青鳥",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 335,
@@ -438,9 +680,21 @@
       "version": "1.0.2"
     },
     {
+      "dex": 354,
+      "form": "超級詛咒娃娃",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 358,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 358,
+      "form": "超級風鈴鈴",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 359,
@@ -448,9 +702,27 @@
       "version": "1.0.2"
     },
     {
+      "dex": 359,
+      "form": "超級阿勃梭魯",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
+      "dex": 359,
+      "form": "超級阿勃梭魯Ｚ",
+      "version": "1.20",
+      "mega": true
+    },
+    {
       "dex": 362,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 362,
+      "form": "超級冰鬼護",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 373,
@@ -458,9 +730,21 @@
       "version": "1.20"
     },
     {
+      "dex": 373,
+      "form": "超級暴飛龍",
+      "version": "1.20",
+      "mega": true
+    },
+    {
       "dex": 376,
       "form": "",
       "version": "1.10"
+    },
+    {
+      "dex": 376,
+      "form": "超級巨金怪",
+      "version": "1.10",
+      "mega": true
     },
     {
       "dex": 377,
@@ -483,9 +767,21 @@
       "version": "1.30"
     },
     {
+      "dex": 380,
+      "form": "超級拉帝亞斯",
+      "version": "1.30",
+      "mega": true
+    },
+    {
       "dex": 381,
       "form": "",
       "version": "1.30"
+    },
+    {
+      "dex": 381,
+      "form": "超級拉帝歐斯",
+      "version": "1.30",
+      "mega": true
     },
     {
       "dex": 389,
@@ -506,6 +802,12 @@
       "dex": 398,
       "form": "",
       "version": "1.10"
+    },
+    {
+      "dex": 398,
+      "form": "超級姆克鷹",
+      "version": "1.10",
+      "mega": true
     },
     {
       "dex": 405,
@@ -533,6 +835,12 @@
       "version": "1.0.2"
     },
     {
+      "dex": 428,
+      "form": "超級長耳兔",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 442,
       "form": "",
       "version": "1.0.2"
@@ -543,9 +851,33 @@
       "version": "1.0.2"
     },
     {
+      "dex": 445,
+      "form": "超級烈咬陸鯊",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
+      "dex": 445,
+      "form": "超級烈咬陸鯊Ｚ",
+      "version": "1.20",
+      "mega": true
+    },
+    {
       "dex": 448,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 448,
+      "form": "超級路卡利歐",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
+      "dex": 448,
+      "form": "超級路卡利歐Ｚ",
+      "version": "1.20",
+      "mega": true
     },
     {
       "dex": 450,
@@ -561,6 +893,12 @@
       "dex": 460,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 460,
+      "form": "超級暴雪王",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 461,
@@ -603,9 +941,21 @@
       "version": "1.0.2"
     },
     {
+      "dex": 475,
+      "form": "超級艾路雷朵",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 478,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 478,
+      "form": "超級雪妖女",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 479,
@@ -643,6 +993,12 @@
       "version": "1.30"
     },
     {
+      "dex": 485,
+      "form": "超級席多藍恩",
+      "version": "1.30",
+      "mega": true
+    },
+    {
       "dex": 486,
       "form": "",
       "version": "1.30"
@@ -656,6 +1012,12 @@
       "dex": 500,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 500,
+      "form": "超級炎武王",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 503,
@@ -703,9 +1065,21 @@
       "version": "1.0.2"
     },
     {
+      "dex": 530,
+      "form": "超級龍頭地鼠",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 531,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 531,
+      "form": "超級差不多娃娃",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 534,
@@ -716,6 +1090,12 @@
       "dex": 545,
       "form": "",
       "version": "1.10"
+    },
+    {
+      "dex": 545,
+      "form": "超級蜈蚣王",
+      "version": "1.10",
+      "mega": true
     },
     {
       "dex": 547,
@@ -731,6 +1111,12 @@
       "dex": 560,
       "form": "",
       "version": "1.10"
+    },
+    {
+      "dex": 560,
+      "form": "超級頭巾混混",
+      "version": "1.10",
+      "mega": true
     },
     {
       "dex": 563,
@@ -773,9 +1159,21 @@
       "version": "1.10"
     },
     {
+      "dex": 604,
+      "form": "超級麻麻鰻魚王",
+      "version": "1.10",
+      "mega": true
+    },
+    {
       "dex": 609,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 609,
+      "form": "超級水晶燈火靈",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 614,
@@ -801,6 +1199,12 @@
       "dex": 623,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 623,
+      "form": "超級泥偶巨人",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 635,
@@ -833,9 +1237,21 @@
       "version": "1.0.2"
     },
     {
+      "dex": 652,
+      "form": "超級布里卡隆",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 655,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 655,
+      "form": "超級妖火紅狐",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 658,
@@ -846,6 +1262,12 @@
       "dex": 658,
       "form": "牽絆變身",
       "version": "1.30"
+    },
+    {
+      "dex": 658,
+      "form": "超級甲賀忍蛙",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 660,
@@ -968,9 +1390,21 @@
       "version": "1.10"
     },
     {
+      "dex": 668,
+      "form": "超級火炎獅",
+      "version": "1.10",
+      "mega": true
+    },
+    {
       "dex": 670,
       "form": "永恆之花",
       "version": "1.0.2"
+    },
+    {
+      "dex": 670,
+      "form": "超級花葉蒂",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 671,
@@ -1068,6 +1502,12 @@
       "version": "1.0.2"
     },
     {
+      "dex": 678,
+      "form": "超級超能妙喵",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 681,
       "form": "盾牌形態",
       "version": "1.0.2"
@@ -1093,14 +1533,32 @@
       "version": "1.10"
     },
     {
+      "dex": 687,
+      "form": "超級烏賊王",
+      "version": "1.10",
+      "mega": true
+    },
+    {
       "dex": 689,
       "form": "",
       "version": "1.10"
     },
     {
+      "dex": 689,
+      "form": "超級龜足巨鎧",
+      "version": "1.10",
+      "mega": true
+    },
+    {
       "dex": 691,
       "form": "",
       "version": "1.10"
+    },
+    {
+      "dex": 691,
+      "form": "超級毒藻龍",
+      "version": "1.10",
+      "mega": true
     },
     {
       "dex": 693,
@@ -1131,6 +1589,12 @@
       "dex": 701,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 701,
+      "form": "超級摔角鷹人",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 702,
@@ -1223,6 +1687,12 @@
       "version": "1.0.2"
     },
     {
+      "dex": 740,
+      "form": "超級好勝毛蟹",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 745,
       "form": "白晝的樣子",
       "version": "1.0.2"
@@ -1278,6 +1748,12 @@
       "version": "1.20"
     },
     {
+      "dex": 768,
+      "form": "超級具甲武者",
+      "version": "1.20",
+      "mega": true
+    },
+    {
       "dex": 778,
       "form": "",
       "version": "1.0.2"
@@ -1286,6 +1762,12 @@
       "dex": 780,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 780,
+      "form": "超級老翁龍",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 784,
@@ -1436,6 +1918,12 @@
       "dex": 870,
       "form": "",
       "version": "1.10"
+    },
+    {
+      "dex": 870,
+      "form": "超級列陣兵",
+      "version": "1.10",
+      "mega": true
     },
     {
       "dex": 871,
@@ -1598,6 +2086,12 @@
       "version": "1.0.2"
     },
     {
+      "dex": 952,
+      "form": "超級狠辣椒",
+      "version": "1.0.2",
+      "mega": true
+    },
+    {
       "dex": 956,
       "form": "",
       "version": "1.0.2"
@@ -1626,6 +2120,12 @@
       "dex": 970,
       "form": "",
       "version": "1.0.2"
+    },
+    {
+      "dex": 970,
+      "form": "超級晶光花",
+      "version": "1.0.2",
+      "mega": true
     },
     {
       "dex": 972,
@@ -1658,6 +2158,24 @@
       "version": "1.30"
     },
     {
+      "dex": 978,
+      "form": "超級米立龍 上弓姿勢",
+      "version": "1.30",
+      "mega": true
+    },
+    {
+      "dex": 978,
+      "form": "超級米立龍 下垂姿勢",
+      "version": "1.30",
+      "mega": true
+    },
+    {
+      "dex": 978,
+      "form": "超級米立龍 平挺姿勢",
+      "version": "1.30",
+      "mega": true
+    },
+    {
       "dex": 979,
       "form": "",
       "version": "1.10"
@@ -1676,6 +2194,12 @@
       "dex": 998,
       "form": "",
       "version": "1.20"
+    },
+    {
+      "dex": 998,
+      "form": "超級戟脊龍",
+      "version": "1.20",
+      "mega": true
     },
     {
       "dex": 1000,

@@ -1,11 +1,17 @@
-const CACHE_NAME = 'pwa-cache-v15';
+const CACHE_NAME = 'pwa-cache-v24';
 // PokeAPI 資料與圖片：內容幾乎不變，獨立快取，App 升版時不清除
 const API_CACHE = 'pokeapi-cache';
 const SPRITE_CACHE = 'pokeapi-sprites';
 // HOME 精緻圖每張約 130 KB，獨立存放並限制張數，避免佔用過多空間
 const HOME_SPRITE_CACHE = 'pokeapi-sprites-home';
 const HOME_SPRITE_LIMIT = 300;
-const KEEP_CACHES = [CACHE_NAME, API_CACHE, SPRITE_CACHE, HOME_SPRITE_CACHE];
+// 冠軍對戰數據（championsbattledata.com）與大賽隊伍（Limitless）：會更新，網路優先、離線時讀上次的資料
+const BATTLE_CACHE = 'battle-data';
+// 已結束的 Limitless 賽事由頁面直接存（js/core/tournaments.js），內容不會再變
+const FINAL_CACHE = 'limitless-final';
+// Pokepaste 內容不會變，存起來離線也能看
+const PASTE_CACHE = 'pokepaste';
+const KEEP_CACHES = [CACHE_NAME, API_CACHE, SPRITE_CACHE, HOME_SPRITE_CACHE, BATTLE_CACHE, FINAL_CACHE, PASTE_CACHE];
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -17,12 +23,36 @@ const ASSETS_TO_CACHE = [
   './js/core/pokeapi.js',
   './js/core/poke-pager.js',
   './js/core/forms.js',
+  './js/core/poke-detail.js',
+  './js/core/game-dexes.js',
+  './js/core/battle-data.js',
   './js/core/shiny-collection.js',
+  './js/core/credits.js',
+  './js/core/tournaments.js',
+  './js/core/type-chart.js',
+  './js/core/champions-versions.js',
+  './js/core/champions-roster.js',
+  './js/core/my-teams.js',
+  './js/core/trends.js',
+  './js/core/vgcpastes.js',
   './js/modules/registry.js',
   './js/modules/home.js',
   './js/modules/dex.js',
   './js/modules/shiny.js',
   './js/modules/shiny-lists.js',
+  './js/modules/battle.js',
+  './js/modules/battle/ui.js',
+  './js/modules/battle/hub.js',
+  './js/modules/battle/dex.js',
+  './js/modules/battle/mon.js',
+  './js/modules/battle/speed.js',
+  './js/modules/about.js',
+  './js/modules/teams.js',
+  './js/modules/teams/team-card.js',
+  './js/modules/teams/mine.js',
+  './js/modules/teams/trends.js',
+  './js/modules/teams/reference.js',
+  './js/modules/teams/events.js',
   './js/modules/eggs.js',
   './js/modules/calc.js',
   './data/champions-versions.json',
@@ -74,20 +104,37 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  if (url.hostname === 'pokepast.es') {
+    event.respondWith(cacheFirst(request, PASTE_CACHE));
+    return;
+  }
+
+  // 參考隊伍（VGCPastes 的 Google 試算表）：會更新，網路優先
+  if (url.hostname === 'docs.google.com' && url.pathname.includes('/gviz/')) {
+    event.respondWith(networkFirst(request, BATTLE_CACHE, { ignoreSearch: false }));
+    return;
+  }
+
+  if (url.hostname === 'championsbattledata.com' || url.hostname === 'play.limitlesstcg.com') {
+    // 查詢字串（賽制等）不同就是不同資料，離線時也要精確比對
+    event.respondWith(networkFirst(request, BATTLE_CACHE, { ignoreSearch: false }));
+    return;
+  }
+
   // App 本身的檔案：網路優先（有網路時一律拿最新版），離線時才讀快取
   if (url.origin === self.location.origin) {
     event.respondWith(networkFirst(request, CACHE_NAME));
   }
 });
 
-async function networkFirst(request, cacheName) {
+async function networkFirst(request, cacheName, { ignoreSearch = true } = {}) {
   const cache = await caches.open(cacheName);
   try {
     const response = await fetch(request);
     if (response.ok) cache.put(request, response.clone());
     return response;
   } catch (err) {
-    const cached = await cache.match(request, { ignoreSearch: true });
+    const cached = await cache.match(request, { ignoreSearch });
     if (cached) return cached;
     throw err;
   }

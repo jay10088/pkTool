@@ -1,18 +1,21 @@
 import { renderPage } from '../core/layout.js';
 import { mountPokePager } from '../core/poke-pager.js';
-import { getPokedex, idFromUrl, spriteUrl } from '../core/pokeapi.js';
+import { spriteUrl } from '../core/pokeapi.js';
+import { loadDexSpecies } from '../core/game-dexes.js';
 import { withForms } from '../core/forms.js';
 import { AppStorage } from '../core/storage.js';
 import { isCollected, toggleCollected, countCollected } from '../core/shiny-collection.js';
 import { shinyLists } from './shiny-lists.js';
+import { wikiCredit } from '../core/credits.js';
+import { loadChampionsEntries, normalizeForm } from '../core/champions-versions.js';
 
 // 形態開關：每個圖鑑各自記住
 const formsKey = (list) => `shiny-forms:${list.id}`;
 
 // 依設定合併一個或多個 PokeAPI 圖鑑（依圖鑑內編號排序、去除重複）；forms 為 true 時加入形態
 async function loadList(list, { forms = false, onProgress } = {}) {
-  const species = await loadSpecies(list);
-  const versions = list.versionsFile ? await loadVersions(list.versionsFile) : null;
+  const species = await loadDexSpecies(list.dexes);
+  const versions = list.versionsFile ? await loadVersions() : null;
   const items = forms
     ? await withForms(species, {
       versionGroups: list.versionGroups,
@@ -29,22 +32,8 @@ async function loadList(list, { forms = false, onProgress } = {}) {
 // ── 加入版本（冠軍）────────────────────────────
 // 資料來自 data/champions-versions.json：[{ dex, form, version }]，form 為百科上的繁中形態名稱
 
-const versionFiles = new Map();
-function loadVersions(file) {
-  if (!versionFiles.has(file)) {
-    versionFiles.set(file, fetch(file).then((res) => {
-      if (!res.ok) throw new Error(`無法讀取 ${file}`);
-      return res.json();
-    }).then((data) => data.entries).catch((err) => {
-      versionFiles.delete(file);
-      throw err;
-    }));
-  }
-  return versionFiles.get(file);
-}
-
-// 形態名稱比對時忽略空白與括號：百科「帕底亞的樣子 鬥戰種」= PokeAPI「帕底亞的樣子（鬥戰種）」
-const normalizeForm = (name = '') => name.replace(/[\s（）()・]/g, '');
+// 超級進化只在戰鬥中出現，色違收集不列入
+const loadVersions = () => loadChampionsEntries().then((entries) => entries.filter((e) => !e.mega));
 
 function findVersion(item, entries) {
   const speciesId = item.speciesId ?? item.id;
@@ -79,21 +68,6 @@ function sortByVersion(items, entries) {
     .map(({ index, ...item }) => item);
 }
 
-async function loadSpecies(list) {
-  const dexes = await Promise.all(list.dexes.map(getPokedex));
-  const seen = new Set();
-  const items = [];
-  for (const dex of dexes) {
-    const entries = [...dex.pokemon_entries].sort((a, b) => a.entry_number - b.entry_number);
-    for (const e of entries) {
-      const id = idFromUrl(e.pokemon_species.url);
-      if (seen.has(id)) continue;
-      seen.add(id);
-      items.push({ id, name: e.pokemon_species.name });
-    }
-  }
-  return items;
-}
 
 export default function ({ params = [] } = {}) {
   const list = shinyLists.find((l) => l.id === params[0]);
@@ -121,7 +95,7 @@ function renderMenu() {
   });
 
   shinyLists.forEach((l) => {
-    loadList(l, { forms: AppStorage.get(formsKey(l)) === true })
+    loadList(l, { forms: AppStorage.get(formsKey(l)) !== false })
       .then((items) => {
         const el = page.querySelector(`[data-list="${l.id}"]`);
         if (el) el.textContent = `${countCollected(items.map((i) => i.id))} / ${items.length}`;
@@ -145,6 +119,7 @@ function renderList(list) {
       forms,
       onProgress: (done, total) => setStatus(`載入形態資料… ${done} / ${total}`),
     }),
+    footer: list.versionsFile ? wikiCredit() : '',
     cellClass: (item) => (isCollected(item.id) ? 'is-collected' : ''),
     onReady: (items) => {
       ids = items.map((i) => i.id);

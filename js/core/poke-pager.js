@@ -23,14 +23,16 @@ const STYLE_KEY = 'dex-sprite-style'; // 全站共用：'default'（小圖）或
  * @param {(item:PokeItem) => string} [options.cellClass] 每格額外的 class
  * @param {(item:PokeItem, cell:HTMLElement) => void} [options.onCellClick] 點擊某格
  * @param {(items:PokeItem[]) => void} [options.onReady] 清單載入完成（每次重新載入都會呼叫）
+ * @param {string} [options.footer] 格線下方的一行 HTML（資料來源標註等）
  */
 export function mountPokePager(root, options) {
   const {
     loadItems, pageKey, formsKey, shiny = false,
-    cellClass = () => '', onCellClick, onReady,
+    cellClass = () => '', onCellClick, onReady, footer = '',
   } = options;
   let style = AppStorage.get(STYLE_KEY) === 'home' ? 'home' : 'default';
-  let forms = formsKey ? AppStorage.get(formsKey) === true : false;
+  // 形態預設開啟，使用者關掉後才記住關閉
+  let forms = formsKey ? AppStorage.get(formsKey) !== false : false;
 
   root.classList.add('page-dex');
   root.insertAdjacentHTML('beforeend', `
@@ -61,6 +63,7 @@ export function mountPokePager(root, options) {
       <button class="dex-nav" data-ref="next" aria-label="下一頁">›</button>
     </div>
     <div class="dex-pager" data-ref="pager"></div>
+    ${footer ? `<footer class="dex-credit">${footer}</footer>` : ''}
   `);
 
   const $ = (ref) => root.querySelector(`[data-ref="${ref}"]`);
@@ -390,5 +393,7 @@ export function mountPokePager(root, options) {
   return {
     /** 左上角的說明文字（例如收集進度） */
     setInfo(text) { $('info').textContent = text; },
+    /** 重新呼叫 loadItems 並重建格線（例如切換賽制後） */
+    reload: load,
   };
 }

@@ -15,6 +15,7 @@ import {
 
 const BATTLE_ONLY_NAME = /-(mega|gmax|primal)(-|$)/; // 名稱即可判定的戰鬥形態，省去請求
 const EXCLUDED_NAME = /-cap$|-power-construct$/;
+const MEGA_NAME = /-mega(-|$)/;
 // 資料上完全相同、但仍要分開顯示的物種。
 // 米立龍：在本傳雙打中與吃吼霸合體（特性「發號施令」）後，吃吼霸的招式「上菜」提升的能力
 // 依姿勢而不同（上弓：攻擊、下垂：防禦、平挺：速度），PokeAPI 沒有這項資料。
@@ -27,10 +28,14 @@ const KEEP_ALL_FORMS = new Set(['tatsugiri']);
  * @param {string[]} [opts.versionGroups] 只納入出現在這些版本群組的形態；省略則不篩選
  * @param {(speciesId:number, formName:string) => boolean} [opts.alsoInclude]
  *   PokeAPI 資料尚未更新時的補充：版本群組不符，但這裡回傳 true 的形態仍納入
+ * @param {(speciesId:number, formName:string) => boolean} [opts.includeMega]
+ *   對戰資料用：超級進化（只在戰鬥中出現）也列入，這裡回傳 true 的才收（例如冠軍可用的超級進化）
  * @param {(done:number, total:number) => void} [opts.onProgress]
  * @returns 新清單，每項為 { id: pokemon id, speciesId, name, formName? }
  */
-export async function withForms(items, { versionGroups, alsoInclude, onProgress } = {}) {
+export async function withForms(items, {
+  versionGroups, alsoInclude, includeMega, onProgress,
+} = {}) {
   const speciesIds = new Set(items.map((i) => i.id));
   const [allPokemon, allSpecies] = await Promise.all([listAll('pokemon'), listAll('pokemon-species')]);
 
@@ -38,7 +43,8 @@ export async function withForms(items, { versionGroups, alsoInclude, onProgress 
   const speciesByName = new Map(allSpecies.map((s) => [s.name, idFromUrl(s.url)]));
   const candidates = allPokemon
     .map((p) => ({ id: idFromUrl(p.url), name: p.name }))
-    .filter((p) => p.id > 10000 && !BATTLE_ONLY_NAME.test(p.name) && !EXCLUDED_NAME.test(p.name))
+    .filter((p) => p.id > 10000 && !EXCLUDED_NAME.test(p.name)
+      && (!BATTLE_ONLY_NAME.test(p.name) || (includeMega && MEGA_NAME.test(p.name))))
     .filter((p) => speciesIds.has(guessSpecies(p.name, speciesByName)));
 
   // 逐一確認：所屬物種、是否在指定遊戲、是否只在戰鬥中出現，並取得繁中形態名稱
@@ -46,6 +52,12 @@ export async function withForms(items, { versionGroups, alsoInclude, onProgress 
     const pokemon = await getPokemon(c.id);
     const speciesId = idFromUrl(pokemon.species.url);
     if (!speciesIds.has(speciesId)) return null;
+    if (MEGA_NAME.test(c.name)) {
+      // 超級進化：PokeAPI 沒有它的招式資料，改用 includeMega 判斷是否可用
+      const form = await getPokemonForm(idFromUrl(pokemon.forms[0].url));
+      const formName = localName(form.form_names, '', ['zh-hant']);
+      return formName && includeMega(speciesId, formName) ? { id: c.id, speciesId, formName, pokemon, mega: true } : null;
+    }
     const inGame = !versionGroups || inVersionGroups(pokemon, versionGroups);
     if (!inGame && !alsoInclude) return null;
     if (!pokemon.sprites.front_default || !pokemon.sprites.front_shiny) return null;
@@ -72,6 +84,7 @@ export async function withForms(items, { versionGroups, alsoInclude, onProgress 
     if (KEEP_ALL_FORMS.has(base.species.name)) return;
     const kept = [base];
     const distinct = list.filter((f) => {
+      if (f.mega) return true;
       if (kept.some((k) => sameInBattle(f.pokemon, k))) return false;
       kept.push(f.pokemon);
       return true;

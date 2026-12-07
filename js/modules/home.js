@@ -12,6 +12,7 @@ export default function () {
 
   renderPage({
     title: 'pkTool',
-    content: `<nav class="tile-grid">${tiles}</nav>`,
+    content: `<nav class="tile-grid">${tiles}</nav>
+              <p class="home-footer"><a href="#/about">關於・資料來源與授權</a></p>`,
   });
 }
