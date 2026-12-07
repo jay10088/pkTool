@@ -131,7 +131,7 @@ body {
 /* 首頁方框按鈕 */
 .tile-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -174,7 +174,22 @@ body {
   font-weight: 600;
 }
 
+.tile-icon img {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.tile-progress {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  font-variant-numeric: tabular-nums;
+}
+
 .tile-desc {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-size: 0.8rem;
   color: var(--text-muted);
   line-height: 1.4;
@@ -210,19 +225,55 @@ body {
   color: #fff;
 }
 
+/* 開關按鈕（例如「形態」） */
+.chip {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+/* 圖示按鈕（搜尋、關閉） */
+.icon-btn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 /* 圖鑑 */
 .dex-options {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 8px;
   padding: 0 12px 8px;
 }
 
-.dex-options-label {
+/* 左側說明（例如收集進度），把切換鈕推到右邊 */
+.dex-info {
+  margin-right: auto;
   font-size: 0.85rem;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--primary-dark);
 }
+
 /* 撐滿螢幕的頁面（renderPage 的 fill 選項） */
 .app-fill {
   display: flex;
@@ -254,9 +305,160 @@ body {
 }
 
 .dex-indicator {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
   font-size: 0.85rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.dex-indicator:active {
+  background: var(--primary-soft);
+}
+
+/* 跳頁輸入 */
+.dex-jump {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.dex-jump[hidden] {
+  display: none;
+}
+
+.dex-jump input {
+  width: 64px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  font: inherit;
+  text-align: center;
+}
+
+/* 搜尋 */
+.dex-search {
+  position: relative;
+  z-index: 5;
+  padding: 0 12px 8px;
+}
+
+.dex-search-bar {
+  display: flex;
+  gap: 8px;
+}
+
+.dex-search-bar input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 16px; /* 小於 16px 時 iOS 會自動放大頁面 */
+}
+
+.dex-search-bar input::-webkit-search-cancel-button {
+  display: none; /* 只保留旁邊的關閉鍵，避免兩個 ✕ */
+}
+
+.dex-search-bar input:focus {
+  outline: 2px solid var(--primary-soft);
+}
+
+.dex-search-status {
+  padding: 4px 4px 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.dex-search-status:empty {
+  display: none;
+}
+
+/* 結果清單疊在格線上方 */
+.dex-search-results {
+  position: absolute;
+  top: 100%;
+  left: 12px;
+  right: 12px;
+  max-height: 60vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(31, 51, 32, 0.18);
+}
+
+.dex-search-results:empty {
+  display: none;
+}
+
+.dex-search-results button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--bg);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dex-search-results button:active {
+  background: var(--primary-soft);
+}
+
+.dex-search-results img {
+  flex: none;
+  image-rendering: pixelated;
+}
+
+.dex-search-name {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+}
+
+.dex-search-name small {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.dex-search-pos {
+  flex: none;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: right;
+  color: var(--primary-dark);
+}
+
+/* 搜尋跳轉後，目標格閃爍提示 */
+.dex-cell.is-highlight {
+  border-radius: 10px;
+  animation: dex-highlight 0.8s ease-in-out 3;
+}
+
+@keyframes dex-highlight {
+  0%, 100% { background: transparent; box-shadow: none; }
+  50% { background: var(--primary-soft); box-shadow: 0 0 0 2px var(--primary); }
 }
 
 .dex-nav {
@@ -325,8 +527,28 @@ body {
 }
 
 /* 尚未載入（精緻模式的相鄰頁）時不顯示破圖框 */
-.dex-cell img:not([src]) {
+.dex-cell img:not([src]),
+.dex-cell img.is-missing {
   visibility: hidden;
+}
+
+/* 色違收集：可點擊的格子；已收集的變淡 */
+.dex-pager.is-clickable .dex-cell {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.is-collected img,
+.is-collected .dex-name,
+.is-collected .dex-sub,
+.is-collected .dex-note {
+  opacity: 0.3;
+}
+
+.dex-cell img,
+.dex-cell span {
+  transition: opacity 0.15s ease;
 }
 
 /* 小圖是像素圖，放大時保持銳利；精緻圖則平滑縮放 */
@@ -347,6 +569,20 @@ body {
   word-break: break-all;
 }
 
+/* 形態名稱、附註（例如規則）：較小的第二、三行 */
+.dex-sub,
+.dex-note {
+  font-size: 0.65rem;
+  line-height: 1.25;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.dex-note {
+  color: var(--primary);
+  font-weight: 600;
+}
+
 /* 移動端優先 */
 @media (min-width: 600px) {
   body {
@@ -358,7 +594,7 @@ body {
   }
 
   .tile-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .tile:hover {

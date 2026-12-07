@@ -71,19 +71,44 @@ export const SPRITE_BASE = 'https://raw.githubusercontent.com/PokeAPI/sprites/ma
  * 寶可夢圖片網址，id 為全國圖鑑編號。
  * - 'default'：96×96 小圖（每張約 1 KB），對應 sprites.front_default
  * - 'home'：512×512 HOME 圖（每張約 130 KB），對應 sprites.other.home.front_default
+ * shiny 為 true 時改用色違圖（front_shiny）。
  */
-export function spriteUrl(id, style = 'default') {
-  return style === 'home'
-    ? `${SPRITE_BASE}/other/home/${id}.png`
-    : `${SPRITE_BASE}/${id}.png`;
+export function spriteUrl(id, style = 'default', shiny = false) {
+  const base = style === 'home' ? `${SPRITE_BASE}/other/home` : SPRITE_BASE;
+  return shiny ? `${base}/shiny/${id}.png` : `${base}/${id}.png`;
 }
 
 // ── 常用資源的捷徑 ─────────────────────────────
 
 export const getPokemon = (idOrName) => get(`pokemon/${idOrName}`);
 export const getSpecies = (idOrName) => get(`pokemon-species/${idOrName}`);
+export const getPokedex = (idOrName) => get(`pokedex/${idOrName}`);
+export const getPokemonForm = (idOrName) => get(`pokemon-form/${idOrName}`);
 export const getEggGroup = (idOrName) => get(`egg-group/${idOrName}`);
 export const getType = (idOrName) => get(`type/${idOrName}`);
 export const getMove = (idOrName) => get(`move/${idOrName}`);
 export const getNature = (idOrName) => get(`nature/${idOrName}`);
 export const getStat = (idOrName) => get(`stat/${idOrName}`);
+
+/**
+ * 以有限的同時請求數處理大量項目（避免一次對 PokeAPI 發出上百個請求）。
+ * 個別失敗的項目結果為 undefined，不會中斷整批。
+ */
+export async function mapLimit(items, limit, fn, onProgress) {
+  const results = new Array(items.length);
+  let next = 0;
+  let done = 0;
+  async function worker() {
+    while (next < items.length) {
+      const i = next++;
+      try {
+        results[i] = await fn(items[i], i);
+      } catch (err) {
+        console.warn('PokeAPI 請求失敗', items[i], err);
+      }
+      onProgress?.(++done, items.length);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+}

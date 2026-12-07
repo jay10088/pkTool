@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pwa-cache-v8';
+const CACHE_NAME = 'pwa-cache-v14';
 // PokeAPI 資料與圖片：內容幾乎不變，獨立快取，App 升版時不清除
 const API_CACHE = 'pokeapi-cache';
 const SPRITE_CACHE = 'pokeapi-sprites';
@@ -15,12 +15,17 @@ const ASSETS_TO_CACHE = [
   './js/core/storage.js',
   './js/core/layout.js',
   './js/core/pokeapi.js',
+  './js/core/poke-pager.js',
+  './js/core/forms.js',
+  './js/core/shiny-collection.js',
   './js/modules/registry.js',
   './js/modules/home.js',
   './js/modules/dex.js',
   './js/modules/shiny.js',
+  './js/modules/shiny-lists.js',
   './js/modules/eggs.js',
   './js/modules/calc.js',
+  './data/champions-versions.json',
   './manifest.json',
   './icons/icon.svg' // 若 icon.svg 放在根目錄，請改為 './icon.svg'
 ];
@@ -69,11 +74,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // App 本身的靜態檔：優先讀取快取，沒有再走網路
-  event.respondWith(
-    caches.match(request).then((response) => response || fetch(request))
-  );
+  // App 本身的檔案：網路優先（有網路時一律拿最新版），離線時才讀快取
+  if (url.origin === self.location.origin) {
+    event.respondWith(networkFirst(request, CACHE_NAME));
+  }
 });
+
+async function networkFirst(request, cacheName) {
+  const cache = await caches.open(cacheName);
+  try {
+    const response = await fetch(request);
+    if (response.ok) cache.put(request, response.clone());
+    return response;
+  } catch (err) {
+    const cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    throw err;
+  }
+}
 
 async function cacheFirst(request, cacheName, maxEntries) {
   const cache = await caches.open(cacheName);

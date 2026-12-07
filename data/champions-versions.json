@@ -1,0 +1,1706 @@
+{
+  "source": "https://wiki.52poke.com/zh-hant/%E5%AF%B6%E5%8F%AF%E5%A4%A2%E5%88%97%E8%A1%A8%EF%BC%88Champions%EF%BC%89",
+  "updatedAt": "2026-12-07",
+  "entries": [
+    {
+      "dex": 3,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 6,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 9,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 15,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 18,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 24,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 25,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 26,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 26,
+      "form": "阿羅拉的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 36,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 38,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 38,
+      "form": "阿羅拉的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 40,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 45,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 53,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 53,
+      "form": "阿羅拉的樣子",
+      "version": "1.20"
+    },
+    {
+      "dex": 59,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 59,
+      "form": "洗翠的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 65,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 68,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 71,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 80,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 80,
+      "form": "伽勒爾的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 83,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 94,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 115,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 121,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 122,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 127,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 128,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 128,
+      "form": "帕底亞的樣子 鬥戰種",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 128,
+      "form": "帕底亞的樣子 火熾種",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 128,
+      "form": "帕底亞的樣子 水瀾種",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 130,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 132,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 134,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 135,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 136,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 142,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 143,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 149,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 154,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 157,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 157,
+      "form": "洗翠的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 160,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 168,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 181,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 184,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 186,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 196,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 197,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 199,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 199,
+      "form": "伽勒爾的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 205,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 208,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 211,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 212,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 214,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 227,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 229,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 248,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 254,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 257,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 260,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 279,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 282,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 302,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 303,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 306,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 308,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 310,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 317,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 319,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 323,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 324,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 326,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 330,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 334,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 335,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 336,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 350,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 351,
+      "form": "飄浮泡泡的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 351,
+      "form": "太陽的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 351,
+      "form": "雨水的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 351,
+      "form": "雪雲的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 352,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 354,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 358,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 359,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 362,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 373,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 376,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 377,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 378,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 379,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 380,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 381,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 389,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 392,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 395,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 398,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 405,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 407,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 409,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 411,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 428,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 442,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 445,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 448,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 450,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 454,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 460,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 461,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 464,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 470,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 471,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 472,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 473,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 474,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 475,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 478,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 479,
+      "form": "洛托姆的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 479,
+      "form": "加熱洛托姆",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 479,
+      "form": "清洗洛托姆",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 479,
+      "form": "結冰洛托姆",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 479,
+      "form": "旋轉洛托姆",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 479,
+      "form": "切割洛托姆",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 485,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 486,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 497,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 500,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 503,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 503,
+      "form": "洗翠的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 505,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 510,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 512,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 514,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 516,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 518,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 530,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 531,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 534,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 545,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 547,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 553,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 560,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 563,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 569,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 571,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 571,
+      "form": "洗翠的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 579,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 584,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 587,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 604,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 609,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 614,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 615,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 618,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 618,
+      "form": "伽勒爾的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 623,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 635,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 637,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 638,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 639,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 640,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 652,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 655,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 658,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 658,
+      "form": "牽絆變身",
+      "version": "1.30"
+    },
+    {
+      "dex": 660,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 663,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "花園花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "群島花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "大陸花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "高雅花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "幻彩花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "庭園花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "荒野花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "冰雪花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "熱帶雨林花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "大海花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "摩登花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "驟雨花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "大洋花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "球球花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "雪國花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "大河花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "沙塵花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "熱帶草原花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "太陽花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 666,
+      "form": "雪原花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 668,
+      "form": "雄性的樣子",
+      "version": "1.10"
+    },
+    {
+      "dex": 668,
+      "form": "雌性的樣子",
+      "version": "1.10"
+    },
+    {
+      "dex": 670,
+      "form": "永恆之花",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 671,
+      "form": "紅花",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 671,
+      "form": "藍花",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 671,
+      "form": "橙花",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 671,
+      "form": "白花",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 671,
+      "form": "黃花",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 673,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 675,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 676,
+      "form": "野生的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 676,
+      "form": "紳士造型",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 676,
+      "form": "淑女造型",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 676,
+      "form": "菱形造型",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 676,
+      "form": "心形造型",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 676,
+      "form": "歌舞伎造型",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 676,
+      "form": "女王造型",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 676,
+      "form": "貴婦造型",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 676,
+      "form": "國王造型",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 676,
+      "form": "星形造型",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 678,
+      "form": "雄性的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 678,
+      "form": "雌性的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 681,
+      "form": "盾牌形態",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 681,
+      "form": "刀劍形態",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 683,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 685,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 687,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 689,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 691,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 693,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 695,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 697,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 699,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 700,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 701,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 702,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 706,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 706,
+      "form": "洗翠的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 707,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 709,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 711,
+      "form": "中顆種",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 711,
+      "form": "巨顆種",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 711,
+      "form": "大顆種",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 711,
+      "form": "小顆種",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 713,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 713,
+      "form": "洗翠的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 715,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 724,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 724,
+      "form": "洗翠的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 727,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 730,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 733,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 740,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 745,
+      "form": "白晝的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 745,
+      "form": "黑夜的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 745,
+      "form": "黃昏的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 748,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 750,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 752,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 758,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 763,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 765,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 766,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 768,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 778,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 780,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 784,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 812,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 815,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 818,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 823,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 828,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 841,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 842,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 844,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 849,
+      "form": "高調的樣子",
+      "version": "1.20"
+    },
+    {
+      "dex": 849,
+      "form": "低調的樣子",
+      "version": "1.20"
+    },
+    {
+      "dex": 853,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 855,
+      "form": "贗品形態",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 855,
+      "form": "真品形態",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 858,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 861,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 863,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 865,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 866,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 867,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 869,
+      "form": "奶香香草",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 869,
+      "form": "焦糖綜合",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 869,
+      "form": "奶香檸檬",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 869,
+      "form": "奶香抹茶",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 869,
+      "form": "奶香薄荷",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 869,
+      "form": "三色綜合",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 869,
+      "form": "奶香紅鑽",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 869,
+      "form": "紅鑽綜合",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 869,
+      "form": "奶香雪鹽",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 870,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 871,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 876,
+      "form": "雄性的樣子",
+      "version": "1.20"
+    },
+    {
+      "dex": 876,
+      "form": "雌性的樣子",
+      "version": "1.20"
+    },
+    {
+      "dex": 877,
+      "form": "滿腹花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 877,
+      "form": "空腹花紋",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 887,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 894,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 895,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 899,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 900,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 902,
+      "form": "雄性的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 902,
+      "form": "雌性的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 903,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 904,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 908,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 911,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 914,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 923,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 925,
+      "form": "四隻家庭",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 925,
+      "form": "三隻家庭",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 930,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 931,
+      "form": "綠羽毛",
+      "version": "1.20"
+    },
+    {
+      "dex": 931,
+      "form": "藍羽毛",
+      "version": "1.20"
+    },
+    {
+      "dex": 931,
+      "form": "黃羽毛",
+      "version": "1.20"
+    },
+    {
+      "dex": 931,
+      "form": "白羽毛",
+      "version": "1.20"
+    },
+    {
+      "dex": 934,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 936,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 937,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 939,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 943,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 945,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 952,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 956,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 959,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 964,
+      "form": "平凡形態",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 964,
+      "form": "全能形態",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 968,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 970,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 972,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 973,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 977,
+      "form": "",
+      "version": "1.30"
+    },
+    {
+      "dex": 978,
+      "form": "上弓姿勢",
+      "version": "1.30"
+    },
+    {
+      "dex": 978,
+      "form": "下垂姿勢",
+      "version": "1.30"
+    },
+    {
+      "dex": 978,
+      "form": "平挺姿勢",
+      "version": "1.30"
+    },
+    {
+      "dex": 979,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 981,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 983,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 998,
+      "form": "",
+      "version": "1.20"
+    },
+    {
+      "dex": 1000,
+      "form": "",
+      "version": "1.10"
+    },
+    {
+      "dex": 1013,
+      "form": "凡作的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 1013,
+      "form": "傑作的樣子",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 1018,
+      "form": "",
+      "version": "1.0.2"
+    },
+    {
+      "dex": 1019,
+      "form": "",
+      "version": "1.0.2"
+    }
+  ]
+}
