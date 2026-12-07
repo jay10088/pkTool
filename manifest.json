@@ -1,20 +1,16 @@
 {
-  "name": "Mobile-First PWA",
-  "short_name": "PWA",
-  "start_url": "#/home",
+  "name": "pkTool",
+  "short_name": "pkTool",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "background_color": "#051026",
+  "theme_color": "#051026",
   "icons": [
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "./icons/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
