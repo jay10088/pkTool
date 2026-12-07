@@ -2560,6 +2560,175 @@ a.chip {
   margin-top: 8px;
 }
 
+/* 套用天梯常見配置：各項各自挑選 */
+.usage-panel {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.usage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.usage-panel .hint {
+  margin: 6px 0 0;
+}
+
+.usage-sec {
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.usage-sec legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.usage-sec legend small {
+  font-weight: normal;
+  margin-left: 6px;
+}
+
+.usage-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.usage-opt {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.usage-opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.usage-opt:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.usage-opt:has(input:disabled) {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.usage-opt:has(input:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.usage-opt.is-none {
+  border-style: dashed;
+  color: var(--text-muted);
+}
+
+.usage-opt small {
+  font-weight: normal;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.usage-opt img {
+  margin: -4px 0;
+}
+
+.usage-sub {
+  font-size: 0.7rem;
+  font-weight: normal;
+  color: var(--text-muted);
+}
+
+/* 能力點數：表格，點整列套用 */
+.usage-spreads {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.usage-spreads th {
+  padding: 6px 2px;
+  font-weight: 600;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.usage-spreads td {
+  padding: 6px 2px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-weight: 700;
+}
+
+.usage-spreads td.is-zero {
+  color: var(--text-muted);
+  font-weight: normal;
+  opacity: 0.6;
+}
+
+.usage-spreads td.usage-spread-pct {
+  font-weight: normal;
+  color: var(--text-muted);
+  text-align: right;
+  padding-right: 8px;
+}
+
+.usage-spreads td:first-child {
+  width: 24px;
+}
+
+.usage-spreads input {
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.usage-spreads tbody tr {
+  cursor: pointer;
+}
+
+.usage-spreads tbody tr:has(input:checked) td {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.usage-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
 .slot-fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
@@ -2586,6 +2755,11 @@ a.chip {
   margin: 0;
   padding: 0;
   border: 0;
+  min-width: 0; /* fieldset 預設不會縮到比內容窄，手機上會撐出畫面 */
+}
+
+.slot-fields > * {
+  min-width: 0;
 }
 
 .slot-fields select,
@@ -2602,8 +2776,13 @@ a.chip {
 
 .slot-moves {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
+}
+
+.slot-moves input {
+  width: 100%;
+  min-width: 0;
 }
 
 .slot-moves legend {

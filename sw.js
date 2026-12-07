@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pwa-cache-v31';
+const CACHE_NAME = 'pwa-cache-v39';
 // PokeAPI 資料與圖片：內容幾乎不變，獨立快取，App 升版時不清除
 const API_CACHE = 'pokeapi-cache';
 const SPRITE_CACHE = 'pokeapi-sprites';
@@ -65,7 +65,8 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
+      // cache: 'reload'：略過瀏覽器的 HTTP 快取，確保存進去的是這一版的檔案
+      return cache.addAll(ASSETS_TO_CACHE.map((url) => new Request(url, { cache: 'reload' })));
     })
   );
 });
@@ -122,15 +123,16 @@ self.addEventListener('fetch', (event) => {
   }
 
   // App 本身的檔案：網路優先（有網路時一律拿最新版），離線時才讀快取
+  // 一律向伺服器確認（cache: 'no-cache'），避免瀏覽器的 HTTP 快取給到舊版模組、新舊檔案混用而載入失敗
   if (url.origin === self.location.origin) {
-    event.respondWith(networkFirst(request, CACHE_NAME));
+    event.respondWith(networkFirst(request, CACHE_NAME, { fetchCache: 'no-cache' }));
   }
 });
 
-async function networkFirst(request, cacheName, { ignoreSearch = true } = {}) {
+async function networkFirst(request, cacheName, { ignoreSearch = true, fetchCache } = {}) {
   const cache = await caches.open(cacheName);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, fetchCache ? { cache: fetchCache } : undefined);
     if (response.ok) cache.put(request, response.clone());
     return response;
   } catch (err) {

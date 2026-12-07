@@ -5,7 +5,7 @@ import { renderPage } from '../../core/layout.js';
 import { spriteUrl, getPokemon, getMove, localName, mapLimit } from '../../core/pokeapi.js';
 import {
   pokemonInfo, displayName, abilityName, itemInfo, loadBattleData, loadNatures, statName, slugify,
-  STAT_KEYS, MAX_POINTS,
+  STAT_KEYS, MAX_POINTS, FORMATS, formatLabel,
 } from '../../core/battle-data.js';
 import { loadChampionsRoster } from '../../core/champions-roster.js';
 import {
@@ -13,7 +13,7 @@ import {
   parseShowdown, toShowdown, TOTAL_POINTS,
 } from '../../core/my-teams.js';
 import { AppStorage } from '../../core/storage.js';
-import { esc, dateText, typeChip } from '../battle/ui.js';
+import { esc, dateText, typeChip, getFormat } from '../battle/ui.js';
 import { toast, copyText, memberDetailHtml } from './team-card.js';
 
 export default function ([id] = []) {
@@ -213,14 +213,15 @@ async function renderEditor(id) {
           <div class="mon-types">${info.types.map(typeChip).join('')}</div>
           <div class="slot-head-actions">
             <button class="chip" data-act="change">更換寶可夢</button>
-            <button class="chip" data-act="usage">套用天梯常見配置</button>
+            <button class="chip" data-act="usage" aria-expanded="false">套用天梯常見配置</button>
             <button class="chip is-danger" data-act="remove">移除</button>
           </div>
         </div>
       </header>
+      <div class="usage-panel" data-ref="usage" hidden></div>
       <div class="slot-fields">
         <label>特性
-          <select data-field="ability">${abilities.map((a) => `<option value="${a.slug}" ${a.slug === m.ability ? 'selected' : ''}>${esc(a.name)}${a.hidden ? '（隱藏）' : ''}</option>`).join('')}</select>
+          <select data-field="ability">${abilities.map((a) => `<option value="${a.slug}" ${a.slug === m.ability ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select>
         </label>
         <label>道具
           <input data-field="item" list="dl-items" value="${esc(itemName)}" placeholder="輸入或選擇道具" autocomplete="off">
@@ -321,22 +322,129 @@ async function renderEditor(id) {
         changed();
         renderSlotEditor();
       }
-      if (act === 'usage') {
-        const data = await loadBattleData(baseInfo.showdownId, 'Doubles').catch(() => null);
-        if (!data) { toast('天梯沒有這隻寶可夢的資料'); return; }
-        const isMega = info.id !== baseInfo.id && /-mega/.test(info.enName);
-        Object.assign(m, {
-          ability: (isMega ? m.ability : data.abilities[0]?.slug) || m.ability,
-          item: (isMega ? m.item : data.items[0]?.slug) || m.item,
-          nature: data.natures[0]?.id || m.nature,
-          moves: [...data.moves.slice(0, 4).map((x) => x.slug), '', '', '', ''].slice(0, 4),
-          points: clampPoints(data.spreads[0]?.points ?? m.points),
-        });
-        save();
-        toast('已套用天梯最常見的配置');
-        renderSlotEditor();
-      }
+      if (act === 'usage') toggleUsage(e.target.closest('[data-act]'));
     });
+
+    // 套用天梯常見配置：列出天梯數據，特性、道具、性格、能力點數、招式各自挑選（或不變更）後再套用
+    let usageFormat = getFormat();
+    function toggleUsage(btn) {
+      const panel = box.querySelector('[data-ref="usage"]');
+      const open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) renderUsage(panel);
+    }
+
+    async function renderUsage(panel) {
+      panel.innerHTML = '<p class="placeholder">載入天梯數據…</p>';
+      const format = usageFormat;
+      const data = await loadBattleData(baseInfo.showdownId, format).catch(() => null);
+      if (token !== editorToken || format !== usageFormat || panel.hidden) return;
+      const formatBar = `<div class="segmented usage-format" role="radiogroup" aria-label="賽制">
+        ${FORMATS.map((f) => `<button type="button" role="radio" data-format="${f.id}" aria-checked="${f.id === format}">${f.label}</button>`).join('')}
+      </div>`;
+      const bindFormat = () => panel.querySelectorAll('[data-format]').forEach((b) => b.addEventListener('click', () => {
+        if (b.dataset.format === usageFormat) return;
+        usageFormat = b.dataset.format;
+        renderUsage(panel);
+      }));
+      if (!data) {
+        panel.innerHTML = `<header class="usage-top"><b>${formatLabel(format)}天梯</b>${formatBar}</header>
+          <p class="placeholder">${formatLabel(format)}天梯沒有這隻寶可夢的資料</p>`;
+        bindFormat();
+        return;
+      }
+      // 超級進化：特性、道具固定（超級進化的特性、進化石），天梯數據是一般樣子的，不列出
+      const isMega = info.id !== baseInfo.id && /-mega/.test(info.enName);
+      const sameArr = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+      const pct = (v) => `<small>${v.toFixed(1)}%</small>`;
+      // 單選：目前的設定就是被選取的那個（不在天梯清單內就都不選）
+      const radios = (name, list, isCurrent, label) => list.map((x, i) => `<label class="usage-opt">
+        <input type="radio" name="u-${name}" value="${i}" ${isCurrent(x) ? 'checked' : ''}>${label(x)}${pct(x.pct)}</label>`).join('');
+      const section = (title, body) => `<fieldset class="usage-sec"><legend>${title}</legend><div class="usage-opts">${body}</div></fieldset>`;
+      const myAbilities = isMega ? [] : data.abilities.filter((x) => abilities.some((a) => a.slug === x.slug));
+      const items = isMega ? [] : data.items;
+
+      panel.innerHTML = `
+        <header class="usage-top"><b>${formatLabel(format)}天梯常見配置</b>${formatBar}</header>
+        <p class="hint">點一下就會套用，選取的是目前的設定。${isMega ? '超級進化的特性、道具固定，不列出。' : ''}</p>
+        ${myAbilities.length ? section('特性', radios('ability', myAbilities, (x) => x.slug === m.ability, (x) => esc(x.name))) : ''}
+        ${items.length ? section('道具', `<label class="usage-opt is-none"><input type="radio" name="u-item" value="none" ${m.item ? '' : 'checked'}>無</label>`
+          + radios('item', items, (x) => x.slug === m.item, (x) => `${x.sprite ? `<img src="${x.sprite}" alt="" width="24" height="24" loading="lazy">` : ''}${esc(x.name)}`)) : ''}
+        ${data.natures.length ? section('性格', radios('nature', data.natures, (x) => x.id === m.nature, (x) => `${esc(x.name)}${x.up && x.up.id !== x.down?.id ? `<span class="usage-sub">${esc(x.up.name)}↑ ${esc(x.down.name)}↓</span>` : ''}`)) : ''}
+        ${data.spreads.length ? `<fieldset class="usage-sec"><legend>能力點數</legend>
+          <table class="usage-spreads">
+            <thead><tr><th></th>${STAT_KEYS.map((k) => `<th>${esc(statLabel(k))}</th>`).join('')}<th>使用率</th></tr></thead>
+            <tbody>${data.spreads.map((x, i) => `<tr data-spread="${i}">
+              <td><input type="radio" name="u-points" value="${i}" ${sameArr(clampPoints(x.points), m.points) ? 'checked' : ''} aria-label="套用第 ${i + 1} 組"></td>
+              ${x.points.map((v) => `<td class="${v ? '' : 'is-zero'}">${v}</td>`).join('')}
+              <td class="usage-spread-pct">${x.pct.toFixed(1)}%</td></tr>`).join('')}</tbody>
+          </table></fieldset>` : ''}
+        ${data.moves.length ? section('招式 <small data-ref="move-count"></small>', data.moves.map((x, i) => `<label class="usage-opt">
+          <input type="checkbox" name="u-moves" value="${i}" ${m.moves.includes(x.slug) ? 'checked' : ''}>${esc(x.name)}${pct(x.pct)}</label>`).join('')) : ''}
+        <div class="usage-actions"><button type="button" class="chip" data-ref="usage-close">收起</button></div>`;
+      bindFormat();
+
+      // 下方欄位跟著更新（不重畫整個編輯器，面板保持打開）
+      async function syncFields() {
+        save();
+        box.querySelector('[data-field="ability"]').value = m.ability;
+        box.querySelector('[data-field="nature"]').value = m.nature;
+        box.querySelector('[data-field="item"]').value = m.item ? await itemInfo(m.item).then((x) => x.name).catch(() => m.item) : '';
+        const names = await Promise.all(m.moves.map((mv) => (mv ? getMove(mv).then((x) => localName(x.names, mv)).catch(() => mv) : '')));
+        box.querySelectorAll('[data-move]').forEach((input, i) => { input.value = names[i]; });
+        box.querySelectorAll('[data-point]').forEach((input, i) => { input.value = m.points[i]; });
+        updateStats();
+      }
+
+      const onPick = (name, list, apply) => panel.querySelectorAll(`[name="u-${name}"]`).forEach((input) => input.addEventListener('change', () => {
+        apply(input.value === 'none' ? null : list[Number(input.value)]);
+        syncFields();
+      }));
+      onPick('ability', myAbilities, (x) => { m.ability = x.slug; });
+      onPick('item', items, (x) => { m.item = x?.slug ?? ''; }); // 「無」＝不帶道具
+      onPick('nature', data.natures, (x) => { m.nature = x.id; });
+      onPick('points', data.spreads, (x) => { m.points = clampPoints(x.points); });
+      // 點表格整列就選取該組
+      panel.querySelectorAll('[data-spread]').forEach((row) => row.addEventListener('click', (e) => {
+        const input = row.querySelector('input');
+        if (e.target === input || input.checked) return;
+        input.checked = true;
+        input.dispatchEvent(new Event('change'));
+      }));
+
+      // 招式：勾選＝加入空的招式欄（滿了就換掉不在天梯清單內的招式），取消勾選＝清空那一格
+      const ladderSlugs = new Set(data.moves.map((x) => x.slug));
+      const moveBoxes = [...panel.querySelectorAll('[name="u-moves"]')];
+      const freeSlot = () => {
+        const empty = m.moves.indexOf('');
+        if (empty >= 0) return empty;
+        for (let i = m.moves.length - 1; i >= 0; i--) if (!ladderSlugs.has(m.moves[i])) return i;
+        return -1;
+      };
+      const syncMoves = () => {
+        const full = freeSlot() < 0;
+        moveBoxes.forEach((b) => { b.disabled = !b.checked && full; });
+        const el = panel.querySelector('[data-ref="move-count"]');
+        if (el) el.textContent = `${m.moves.filter(Boolean).length} / 4${full ? '・已滿，先取消一個再選' : ''}`;
+      };
+      moveBoxes.forEach((b) => b.addEventListener('change', () => {
+        const slug = data.moves[Number(b.value)].slug;
+        if (b.checked) {
+          const slot = freeSlot();
+          if (slot < 0) { b.checked = false; return; }
+          m.moves[slot] = slug;
+        } else {
+          m.moves = m.moves.map((mv) => (mv === slug ? '' : mv));
+        }
+        syncMoves();
+        syncFields();
+      }));
+      syncMoves();
+
+      panel.querySelector('[data-ref="usage-close"]').addEventListener('click', () => toggleUsage(box.querySelector('[data-act="usage"]')));
+    }
+
     updateStats();
   }
 
