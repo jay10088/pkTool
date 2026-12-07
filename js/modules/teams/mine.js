@@ -10,10 +10,10 @@ import {
 import { loadChampionsRoster } from '../../core/champions-roster.js';
 import {
   loadTeams, getTeam, saveTeam, deleteTeam, newTeam, emptyMember, clampPoints, describeMember,
-  parseShowdown, toShowdown, TOTAL_POINTS,
+  parseShowdown, toShowdown, TOTAL_POINTS, teamFormat,
 } from '../../core/my-teams.js';
 import { AppStorage } from '../../core/storage.js';
-import { esc, dateText, typeChip, getFormat } from '../battle/ui.js';
+import { esc, dateText, typeChip, typeIcon, getFormat } from '../battle/ui.js';
 import { toast, copyText, memberDetailHtml } from './team-card.js';
 
 export default function ([id] = []) {
@@ -49,7 +49,7 @@ function renderList() {
     $('list').innerHTML = teams.length ? teams.map((t) => `
       <article class="mine-card" data-id="${t.id}">
         <a class="mine-card-main" href="#/teams/mine/${t.id}">
-          <b>${esc(t.name)}</b>
+          <b>${esc(t.name)}<span class="format-badge" data-format="${teamFormat(t)}">${formatLabel(teamFormat(t))}</span></b>
           <small>${dateText(new Date(t.updatedAt))} 更新</small>
           <span class="mine-mons">${t.members.map((m) => (m.pokemonId
             ? `<img src="${spriteUrl(m.pokemonId)}" alt="" width="48" height="48" loading="lazy">`
@@ -68,7 +68,7 @@ function renderList() {
     const act = e.target.closest('[data-act]')?.dataset.act;
     const card = e.target.closest('.mine-card');
     if (act === 'new') {
-      const team = newTeam();
+      const team = newTeam('新隊伍', [], getFormat()); // 預設用對戰資料目前選的賽制
       saveTeam(team);
       location.hash = `#/teams/mine/${team.id}`;
     }
@@ -111,7 +111,12 @@ async function renderEditor(id) {
     return;
   }
   page.innerHTML = `
-    <input class="team-name" data-ref="name" value="${esc(team.name)}" maxlength="40" aria-label="隊伍名稱">
+    <div class="team-head">
+      <input class="team-name" data-ref="name" value="${esc(team.name)}" maxlength="40" aria-label="隊伍名稱">
+      <div class="segmented" role="radiogroup" aria-label="這支隊伍的賽制">
+        ${FORMATS.map((f) => `<button type="button" role="radio" data-team-format="${f.id}" aria-checked="${f.id === teamFormat(team)}">${f.label}</button>`).join('')}
+      </div>
+    </div>
     <div class="slot-grid" data-ref="slots"></div>
     <section class="slot-editor" data-ref="editor"></section>
     <div class="mine-tools">
@@ -148,6 +153,13 @@ async function renderEditor(id) {
     renderSlotEditor();
   });
   $('name').addEventListener('change', () => { team.name = $('name').value.trim() || '新隊伍'; save(); });
+  // 隊伍賽制：影響「套用天梯常見配置」預設看哪一種天梯
+  page.querySelectorAll('[data-team-format]').forEach((btn) => btn.addEventListener('click', () => {
+    team.format = btn.dataset.teamFormat;
+    page.querySelectorAll('[data-team-format]').forEach((b) => b.setAttribute('aria-checked', String(b === btn)));
+    save();
+    renderSlotEditor();
+  }));
 
   page.querySelector('.mine-tools').addEventListener('click', async (e) => {
     const act = e.target.closest('[data-act]')?.dataset.act;
@@ -326,7 +338,7 @@ async function renderEditor(id) {
     });
 
     // 套用天梯常見配置：列出天梯數據，特性、道具、性格、能力點數、招式各自挑選（或不變更）後再套用
-    let usageFormat = getFormat();
+    let usageFormat = teamFormat(team); // 預設看這支隊伍賽制的天梯數據
     function toggleUsage(btn) {
       const panel = box.querySelector('[data-ref="usage"]');
       const open = panel.hidden;
@@ -364,6 +376,10 @@ async function renderEditor(id) {
       const section = (title, body) => `<fieldset class="usage-sec"><legend>${title}</legend><div class="usage-opts">${body}</div></fieldset>`;
       const myAbilities = isMega ? [] : data.abilities.filter((x) => abilities.some((a) => a.slug === x.slug));
       const items = isMega ? [] : data.items;
+      // 只列常見的：性格 >5%、能力點數 >2%（都不到門檻時至少留第一名）
+      const atLeast = (list, min) => { const out = list.filter((x) => x.pct > min); return out.length ? out : list.slice(0, 1); };
+      const natures = atLeast(data.natures, 5);
+      const spreads = atLeast(data.spreads, 2);
 
       panel.innerHTML = `
         <header class="usage-top"><b>${formatLabel(format)}天梯常見配置</b>${formatBar}</header>
@@ -371,17 +387,19 @@ async function renderEditor(id) {
         ${myAbilities.length ? section('特性', radios('ability', myAbilities, (x) => x.slug === m.ability, (x) => esc(x.name))) : ''}
         ${items.length ? section('道具', `<label class="usage-opt is-none"><input type="radio" name="u-item" value="none" ${m.item ? '' : 'checked'}>無</label>`
           + radios('item', items, (x) => x.slug === m.item, (x) => `${x.sprite ? `<img src="${x.sprite}" alt="" width="24" height="24" loading="lazy">` : ''}${esc(x.name)}`)) : ''}
-        ${data.natures.length ? section('性格', radios('nature', data.natures, (x) => x.id === m.nature, (x) => `${esc(x.name)}${x.up && x.up.id !== x.down?.id ? `<span class="usage-sub">${esc(x.up.name)}↑ ${esc(x.down.name)}↓</span>` : ''}`)) : ''}
-        ${data.spreads.length ? `<fieldset class="usage-sec"><legend>能力點數</legend>
+        ${natures.length ? section('性格', radios('nature', natures, (x) => x.id === m.nature, (x) => `${esc(x.name)}${x.up && x.up.id !== x.down?.id ? `<span class="usage-sub">${esc(x.up.name)}↑ ${esc(x.down.name)}↓</span>` : ''}`)) : ''}
+        ${spreads.length ? `<fieldset class="usage-sec"><legend>能力點數</legend>
           <table class="usage-spreads">
             <thead><tr><th></th>${STAT_KEYS.map((k) => `<th>${esc(statLabel(k))}</th>`).join('')}<th>使用率</th></tr></thead>
-            <tbody>${data.spreads.map((x, i) => `<tr data-spread="${i}">
+            <tbody>${spreads.map((x, i) => `<tr data-spread="${i}">
               <td><input type="radio" name="u-points" value="${i}" ${sameArr(clampPoints(x.points), m.points) ? 'checked' : ''} aria-label="套用第 ${i + 1} 組"></td>
               ${x.points.map((v) => `<td class="${v ? '' : 'is-zero'}">${v}</td>`).join('')}
               <td class="usage-spread-pct">${x.pct.toFixed(1)}%</td></tr>`).join('')}</tbody>
           </table></fieldset>` : ''}
-        ${data.moves.length ? section('招式 <small data-ref="move-count"></small>', data.moves.map((x, i) => `<label class="usage-opt">
-          <input type="checkbox" name="u-moves" value="${i}" ${m.moves.includes(x.slug) ? 'checked' : ''}>${esc(x.name)}${pct(x.pct)}</label>`).join('')) : ''}
+        ${data.moves.length ? `<fieldset class="usage-sec"><legend>招式 <small data-ref="move-count"></small></legend><div class="usage-moves">
+          ${data.moves.map((x, i) => `<label class="usage-opt">
+            <input type="checkbox" name="u-moves" value="${i}" ${m.moves.includes(x.slug) ? 'checked' : ''}>${x.type ? typeIcon(x.type) : ''}<span class="usage-move-name">${esc(x.name)}</span>${pct(x.pct)}</label>`).join('')}
+          </div></fieldset>` : ''}
         <div class="usage-actions"><button type="button" class="chip" data-ref="usage-close">收起</button></div>`;
       bindFormat();
 
@@ -403,8 +421,8 @@ async function renderEditor(id) {
       }));
       onPick('ability', myAbilities, (x) => { m.ability = x.slug; });
       onPick('item', items, (x) => { m.item = x?.slug ?? ''; }); // 「無」＝不帶道具
-      onPick('nature', data.natures, (x) => { m.nature = x.id; });
-      onPick('points', data.spreads, (x) => { m.points = clampPoints(x.points); });
+      onPick('nature', natures, (x) => { m.nature = x.id; });
+      onPick('points', spreads, (x) => { m.points = clampPoints(x.points); });
       // 點表格整列就選取該組
       panel.querySelectorAll('[data-spread]').forEach((row) => row.addEventListener('click', (e) => {
         const input = row.querySelector('input');

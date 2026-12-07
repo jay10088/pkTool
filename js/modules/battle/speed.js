@@ -3,11 +3,11 @@
 // 速度 = (種族值 + 20 + 能力點數) × 性格，見 battle-data.js 的 statValue。
 import { renderPage } from '../../core/layout.js';
 import { spriteUrl } from '../../core/pokeapi.js';
-import { getRankings, statValue, displayName, MAX_POINTS } from '../../core/battle-data.js';
+import { getRankings, statValue, displayName, MAX_POINTS, formatLabel } from '../../core/battle-data.js';
 import { loadChampionsRoster } from '../../core/champions-roster.js';
 import { battleCredit } from '../../core/credits.js';
 import { AppStorage } from '../../core/storage.js';
-import { loadTeams, getTeam, describeMember } from '../../core/my-teams.js';
+import { loadTeams, getTeam, describeMember, teamFormat } from '../../core/my-teams.js';
 import {
   getFormat, formatToggleHtml, bindFormatToggle, monHref, esc,
 } from './ui.js';
@@ -79,7 +79,7 @@ export default function () {
           <label class="speed-compare">我的隊伍
             <select data-ref="team">
               <option value="">不顯示</option>
-              ${loadTeams().map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}
+              ${loadTeams().map((t) => `<option value="${t.id}">${esc(t.name)}（${formatLabel(teamFormat(t))}）</option>`).join('')}
             </select>
           </label>
         </div>

@@ -16,8 +16,12 @@ export const TOTAL_POINTS = 66;
  * @typedef {{ pokemonId:number|null, item:string, ability:string, nature:string, moves:string[], points:number[] }} Member
  *   item／ability／nature／moves 為英文代號（'charizardite-y'、'solar-power'、'timid'、'heat-wave'）；
  *   pokemonId 為超級進化時，代表帶著對應進化石；points 為 6 項能力點數（HP、攻擊、防禦、特攻、特防、速度）
- * @typedef {{ id:string, name:string, members:Member[], updatedAt:number, source?:string }} Team
+ * @typedef {{ id:string, name:string, format:'Doubles'|'Singles', members:Member[], updatedAt:number, source?:string }} Team
+ *   format：這支隊伍打雙打還是單打（舊資料沒有這欄，視為雙打）
  */
+
+/** 隊伍的賽制（'Doubles' 或 'Singles'） */
+export const teamFormat = (team) => (team?.format === 'Singles' ? 'Singles' : 'Doubles');
 
 export const emptyMember = () => ({
   pokemonId: null, item: '', ability: '', nature: '', moves: ['', '', '', ''], points: [0, 0, 0, 0, 0, 0],
@@ -40,9 +44,16 @@ export function deleteTeam(id) {
   AppStorage.set(KEY, loadTeams().filter((t) => t.id !== id));
 }
 
-export function newTeam(name = '新隊伍', members = []) {
+// 大賽、參考、推薦隊伍都是 VGC（雙打），所以預設雙打
+export function newTeam(name = '新隊伍', members = [], format = 'Doubles') {
   const filled = [...members, ...Array.from({ length: TEAM_SIZE }, emptyMember)].slice(0, TEAM_SIZE);
-  return { id: `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, name, members: filled, updatedAt: Date.now() };
+  return {
+    id: `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
+    name,
+    format: format === 'Singles' ? 'Singles' : 'Doubles',
+    members: filled,
+    updatedAt: Date.now(),
+  };
 }
 
 /** 能力點數合法化：每項 0–32、合計不超過 66（超過時從後面扣） */
