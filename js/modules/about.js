@@ -7,12 +7,40 @@ import { SHEET_URL, VGCPASTES_URL } from '../core/vgcpastes.js';
 
 const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
 
+// 強制更新：重新下載 App 的全部檔案（略過瀏覽器快取），清掉舊的 App 快取與 Service Worker，再重新載入。
+// 寶可夢資料、圖片、對戰數據的快取與本機設定（我的隊伍等）都保留。
+async function forceUpdate(status) {
+  status.textContent = '下載最新版…';
+  const swText = await fetch('./sw.js', { cache: 'reload' }).then((r) => r.text());
+  const list = swText.match(/ASSETS_TO_CACHE = \[([\s\S]*?)\];/)?.[1] ?? '';
+  const files = [...list.matchAll(/'(\.\/[^']*)'/g)].map((m) => m[1]);
+  await Promise.all(files.map((f) => fetch(f, { cache: 'reload' }).catch(() => null)));
+  const names = await caches.keys();
+  await Promise.all(names.filter((n) => n.startsWith('pwa-cache')).map((n) => caches.delete(n)));
+  const regs = await navigator.serviceWorker?.getRegistrations() ?? [];
+  await Promise.all(regs.map((r) => r.unregister()));
+  status.textContent = '重新載入…';
+  location.reload();
+}
+
+async function currentVersion() {
+  const find = async () => (await caches.keys().catch(() => [])).find((n) => n.startsWith('pwa-cache'))?.replace('pwa-cache-', '');
+  // 剛強制更新完，新的 Service Worker 可能還在安裝，等它好了再讀一次
+  return (await find()) ?? (await navigator.serviceWorker?.ready.then(find).catch(() => null)) ?? '—';
+}
+
 export default function () {
-  renderPage({
+  const page = renderPage({
     title: '關於',
     back: true,
     content: `
       <section class="card about">
+        <div class="about-version">
+          <span>版本 <b data-ref="version">…</b></span>
+          <button class="chip" data-ref="update">強制更新</button>
+        </div>
+        <p class="hint" data-ref="update-status">畫面看起來沒更新、樣式跑掉時，按「強制更新」重新下載最新版（不會清掉隊伍等資料）。</p>
+
         <h2>免責聲明</h2>
         <p>pkTool 是非官方的粉絲工具，與任天堂、Creatures、GAME FREAK 及 The Pokémon Company 沒有任何關聯，也未獲其認可或贊助。</p>
         <p>Pokémon 及寶可夢角色名稱、圖片為 © Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company 之商標與著作。本工具僅供個人、非營利使用。</p>
@@ -50,5 +78,15 @@ export default function () {
         </dl>
       </section>
     `,
+  });
+  const $ = (ref) => page.querySelector(`[data-ref="${ref}"]`);
+  currentVersion().then((v) => { $('version').textContent = v; });
+  $('update').addEventListener('click', () => {
+    $('update').disabled = true;
+    forceUpdate($('update-status')).catch((err) => {
+      console.error(err);
+      $('update-status').textContent = '更新失敗，請檢查網路後再試';
+      $('update').disabled = false;
+    });
   });
 }

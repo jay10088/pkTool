@@ -338,7 +338,6 @@ async function renderEditor(id) {
     });
 
     // 套用天梯常見配置：列出天梯數據，特性、道具、性格、能力點數、招式各自挑選（或不變更）後再套用
-    let usageFormat = teamFormat(team); // 預設看這支隊伍賽制的天梯數據
     function toggleUsage(btn) {
       const panel = box.querySelector('[data-ref="usage"]');
       const open = panel.hidden;
@@ -349,21 +348,12 @@ async function renderEditor(id) {
 
     async function renderUsage(panel) {
       panel.innerHTML = '<p class="placeholder">載入天梯數據…</p>';
-      const format = usageFormat;
+      // 賽制以隊伍為單位（隊伍名稱旁設定），這裡跟著隊伍
+      const format = teamFormat(team);
       const data = await loadBattleData(baseInfo.showdownId, format).catch(() => null);
-      if (token !== editorToken || format !== usageFormat || panel.hidden) return;
-      const formatBar = `<div class="segmented usage-format" role="radiogroup" aria-label="賽制">
-        ${FORMATS.map((f) => `<button type="button" role="radio" data-format="${f.id}" aria-checked="${f.id === format}">${f.label}</button>`).join('')}
-      </div>`;
-      const bindFormat = () => panel.querySelectorAll('[data-format]').forEach((b) => b.addEventListener('click', () => {
-        if (b.dataset.format === usageFormat) return;
-        usageFormat = b.dataset.format;
-        renderUsage(panel);
-      }));
+      if (token !== editorToken || panel.hidden) return;
       if (!data) {
-        panel.innerHTML = `<header class="usage-top"><b>${formatLabel(format)}天梯</b>${formatBar}</header>
-          <p class="placeholder">${formatLabel(format)}天梯沒有這隻寶可夢的資料</p>`;
-        bindFormat();
+        panel.innerHTML = `<p class="placeholder">${formatLabel(format)}天梯沒有這隻寶可夢的資料</p>`;
         return;
       }
       // 超級進化：特性、道具固定（超級進化的特性、進化石），天梯數據是一般樣子的，不列出
@@ -382,7 +372,7 @@ async function renderEditor(id) {
       const spreads = atLeast(data.spreads, 2);
 
       panel.innerHTML = `
-        <header class="usage-top"><b>${formatLabel(format)}天梯常見配置</b>${formatBar}</header>
+        <header class="usage-top"><b>${formatLabel(format)}天梯常見配置</b><small>依隊伍設定的賽制</small></header>
         <p class="hint">點一下就會套用，選取的是目前的設定。${isMega ? '超級進化的特性、道具固定，不列出。' : ''}</p>
         ${myAbilities.length ? section('特性', radios('ability', myAbilities, (x) => x.slug === m.ability, (x) => esc(x.name))) : ''}
         ${items.length ? section('道具', `<label class="usage-opt is-none"><input type="radio" name="u-item" value="none" ${m.item ? '' : 'checked'}>無</label>`
@@ -401,7 +391,6 @@ async function renderEditor(id) {
             <input type="checkbox" name="u-moves" value="${i}" ${m.moves.includes(x.slug) ? 'checked' : ''}>${x.type ? typeIcon(x.type) : ''}<span class="usage-move-name">${esc(x.name)}</span>${pct(x.pct)}</label>`).join('')}
           </div></fieldset>` : ''}
         <div class="usage-actions"><button type="button" class="chip" data-ref="usage-close">收起</button></div>`;
-      bindFormat();
 
       // 下方欄位跟著更新（不重畫整個編輯器，面板保持打開）
       async function syncFields() {

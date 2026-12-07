@@ -2610,6 +2610,11 @@ a.chip {
   flex-wrap: wrap;
 }
 
+.usage-top small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
 .usage-panel .hint {
   margin: 6px 0 0;
 }
@@ -3135,4 +3140,13 @@ a.chip {
 .tcard-actions button:disabled {
   opacity: 0.45;
   cursor: default;
+}
+
+/* 關於：版本與強制更新 */
+.about-version {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
 }
