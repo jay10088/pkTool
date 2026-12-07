@@ -3,8 +3,8 @@
   "short_name": "pkTool",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#051026",
-  "theme_color": "#051026",
+  "background_color": "#eef8ee",
+  "theme_color": "#d7efd8",
   "icons": [
     {
       "src": "./icons/icon.svg",

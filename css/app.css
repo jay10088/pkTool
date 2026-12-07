@@ -1,14 +1,367 @@
-/* 基礎樣式 */
+/* 淺綠主題 */
+:root {
+  --bg: #eef8ee;
+  --surface: #ffffff;
+  --primary: #43a047;
+  --primary-dark: #2e7d32;
+  --primary-soft: #d7efd8;
+  --text: #1f3320;
+  --text-muted: #5b6e5c;
+  --border: #c8e3c9;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background-color: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  padding: 12px 16px;
+  padding-top: calc(12px + env(safe-area-inset-top));
+  background: var(--primary-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--primary-dark);
+}
+
+.page {
+  padding: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(46, 125, 50, 0.08);
+}
+
+.card h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.card p {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn:active {
+  background: var(--primary-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary-dark);
+}
+
+.btn-outline:active {
+  background: var(--primary-soft);
+}
+
+.output {
+  margin: 16px 0 0;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 返回鍵 */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: -6px;
+  border-radius: 50%;
+  color: var(--primary-dark);
+  font-size: 1.75rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.back-btn:active {
+  background: var(--border);
+}
+
+/* 首頁方框按鈕 */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  aspect-ratio: 1 / 1;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(46, 125, 50, 0.08);
+  color: var(--text);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.tile:active {
+  transform: scale(0.97);
+  background: var(--primary-soft);
+}
+
+.tile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: auto;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  font-size: 1.6rem;
+}
+
+.tile-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.tile-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.placeholder {
+  margin: 0;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* 分段切換鈕 */
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+}
+
+.segmented button {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary-dark);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.segmented button[aria-checked="true"] {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* 圖鑑 */
+.dex-options {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 12px 8px;
+}
+
+.dex-options-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+/* 撐滿螢幕的頁面（renderPage 的 fill 選項） */
+.app-fill {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh; /* 手機瀏覽器網址列收合時也正確 */
+}
+
+.app-fill .page {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-dex {
+  padding-left: 0;
+  padding-right: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.dex-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px 8px;
+}
+
+.dex-indicator {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dex-nav {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--primary-dark);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dex-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.dex-pager {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.dex-pager::-webkit-scrollbar {
+  display: none;
+}
+
+.dex-page {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: grid;
+  /* 6 欄 × 5 列，依可用空間平均分配 */
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 6px 4px;
+  height: 100%;
+  padding: 4px 8px 12px;
+}
+
+.dex-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  text-align: center;
+}
+
+/* 圖片依格子大小縮放：寬度填滿欄寬，高度不超過名稱以外的剩餘空間 */
+.dex-cell img {
+  flex: 0 1 auto;
+  width: 100%;
+  min-height: 0;
+  max-height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+/* 尚未載入（精緻模式的相鄰頁）時不顯示破圖框 */
+.dex-cell img:not([src]) {
+  visibility: hidden;
+}
+
+/* 小圖是像素圖，放大時保持銳利；精緻圖則平滑縮放 */
+.dex-pager.is-pixel .dex-cell img {
+  image-rendering: pixelated;
+}
+
+/* 小圖四周留白較多，名稱往上靠 */
+.dex-pager.is-pixel .dex-name {
+  margin-top: -4px;
+}
+
+.dex-name {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--primary-dark);
+  word-break: break-all;
 }
 
 /* 移動端優先 */
 @media (min-width: 600px) {
   body {
     font-size: 16px;
+  }
+
+  .page {
+    padding: 24px;
+  }
+
+  .tile-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tile:hover {
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
   }
 }

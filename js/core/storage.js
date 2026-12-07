@@ -1,6 +1,13 @@
-class Storage {
+// 命名為 AppStorage，避免與瀏覽器內建的 window.Storage 混淆
+export class AppStorage {
   static get(key) {
-    return JSON.parse(localStorage.getItem(key)) || null;
+    const raw = localStorage.getItem(key);
+    if (raw === null) return null;
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
   }
 
   static set(key, value) {
@@ -11,6 +18,3 @@ class Storage {
     localStorage.removeItem(key);
   }
 }
-
-// 儲存範例
-Storage.set('test', { message: '這是儲存的資料' });

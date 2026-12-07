@@ -2,17 +2,17 @@
   <defs>
     
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0E1E38" />
-      <stop offset="50%" stop-color="#051026" />
-      <stop offset="100%" stop-color="#020712" />
+      <stop offset="0%" stop-color="#F4FBF4" />
+      <stop offset="50%" stop-color="#E6F4E6" />
+      <stop offset="100%" stop-color="#D2EBD3" />
     </linearGradient>
     <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3CE5FF" />
-      <stop offset="100%" stop-color="#5544FF" />
+      <stop offset="0%" stop-color="#66BB6A" />
+      <stop offset="100%" stop-color="#2E7D32" />
     </linearGradient>
     <linearGradient id="gridGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#144EFF" />
-      <stop offset="100%" stop-color="#00D2D3" />
+      <stop offset="0%" stop-color="#1B5E20" />
+      <stop offset="100%" stop-color="#A5D6A7" />
     </linearGradient>
   </defs>
 
@@ -30,23 +30,23 @@
     
     
     <g clip-path="url(#eggClip)">
-      <rect x="120" y="100" width="280" height="360" fill="#0A162B" />
+      <rect x="120" y="100" width="280" height="360" fill="#43A047" />
       
       <path d="M140,150 H372 M140,185 H372 M140,220 H372 M140,255 H372 M140,290 H372 M140,325 H372 M140,360 H372 M140,395 H372 M140,430 H372" stroke="url(#gridGrad)" stroke-width="2" opacity="0.15" />
       <path d="M160,120 V450 M190,120 V450 M220,120 V450 M250,120 V450 M280,120 V450 M310,120 V450 M340,120 V450 M370,120 V450" stroke="url(#gridGrad)" stroke-width="2" opacity="0.15" />
       
-      <rect x="250" y="150" width="30" height="35" fill="#00D2D3" opacity="0.15" />
-      <rect x="280" y="185" width="30" height="35" fill="#00D2D3" opacity="0.2" />
-      <rect x="250" y="255" width="30" height="35" fill="#144EFF" opacity="0.25" />
-      <rect x="310" y="290" width="30" height="35" fill="#144EFF" opacity="0.2" />
-      <rect x="190" y="325" width="30" height="35" fill="#144EFF" opacity="0.1" />
-      <rect x="220" y="360" width="30" height="35" fill="#144EFF" opacity="0.3" />
-      <rect x="280" y="360" width="30" height="35" fill="#144EFF" opacity="0.15" />
+      <rect x="250" y="150" width="30" height="35" fill="#A5D6A7" opacity="0.15" />
+      <rect x="280" y="185" width="30" height="35" fill="#A5D6A7" opacity="0.2" />
+      <rect x="250" y="255" width="30" height="35" fill="#1B5E20" opacity="0.25" />
+      <rect x="310" y="290" width="30" height="35" fill="#1B5E20" opacity="0.2" />
+      <rect x="190" y="325" width="30" height="35" fill="#1B5E20" opacity="0.1" />
+      <rect x="220" y="360" width="30" height="35" fill="#1B5E20" opacity="0.3" />
+      <rect x="280" y="360" width="30" height="35" fill="#1B5E20" opacity="0.15" />
     </g>
   </g>
 
   
-  <path d="M 256,128 C 170,128 140,250 140,340 C 140,410 190,440 256,440 C 322,440 372,410 372,340 C 372,250 342,128 256,128 Z" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" />
+  <path d="M 256,128 C 170,128 140,250 140,340 C 140,410 190,440 256,440 C 322,440 372,410 372,340 C 372,250 342,128 256,128 Z" fill="none" stroke="#2E7D32" stroke-width="12" stroke-linejoin="round" />
 
   
   <g transform="translate(180, 202)">
@@ -57,6 +57,6 @@
   </g>
 
   
-  <path d="M 372 142 L 392 142 M 382 132 L 382 152" stroke="#3CE5FF" stroke-width="6" stroke-linecap="round" />
-  <polygon points="382,124 385,139 400,142 385,145 382,160 379,145 364,142 379,139" fill="#3CE5FF" />
+  <path d="M 372 142 L 392 142 M 382 132 L 382 152" stroke="#66BB6A" stroke-width="6" stroke-linecap="round" />
+  <polygon points="382,124 385,139 400,142 385,145 382,160 379,145 364,142 379,139" fill="#66BB6A" />
 </svg>
