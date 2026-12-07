@@ -5,6 +5,8 @@
 //   · 沒有繁中形態名稱的（換裝皮卡丘、霸主寶可夢、Let's Go 的皮卡丘／伊布等特殊版本）
 //   · 沒有圖片的（故勒頓／密勒頓的騎乘形態）
 //   · EXCLUDED_NAME 列出的（帽子皮卡丘、與一般形態外觀相同的基格爾德群聚變形）
+//   · 只有外觀不同的：種族值、屬性、招式都與同物種中排在前面的樣子相同（例如怒鸚哥的各色羽毛），
+//     只保留第一個；KEEP_ALL_FORMS 列出的物種例外
 // - 名稱 = pokemon-form 的繁中 form_names（例如「阿羅拉的樣子」）
 // - 某形態是否在某遊戲中 = 該 pokemon 的招式資料是否包含該遊戲的版本群組
 import {
@@ -13,6 +15,10 @@ import {
 
 const BATTLE_ONLY_NAME = /-(mega|gmax|primal)(-|$)/; // 名稱即可判定的戰鬥形態，省去請求
 const EXCLUDED_NAME = /-cap$|-power-construct$/;
+// 資料上完全相同、但仍要分開顯示的物種。
+// 米立龍：在本傳雙打中與吃吼霸合體（特性「發號施令」）後，吃吼霸的招式「上菜」提升的能力
+// 依姿勢而不同（上弓：攻擊、下垂：防禦、平挺：速度），PokeAPI 沒有這項資料。
+const KEEP_ALL_FORMS = new Set(['tatsugiri']);
 
 /**
  * 在清單中插入形態：每個物種後面接著它的形態。
@@ -49,7 +55,7 @@ export async function withForms(items, { versionGroups, alsoInclude, onProgress 
     const formName = localName(form.form_names, '', ['zh-hant']);
     if (!formName) return null;
     if (!inGame && !alsoInclude(speciesId, formName)) return null;
-    return { id: c.id, speciesId, formName };
+    return { id: c.id, speciesId, formName, pokemon };
   }, onProgress);
 
   const formsBySpecies = new Map();
@@ -58,6 +64,21 @@ export async function withForms(items, { versionGroups, alsoInclude, onProgress 
     if (!formsBySpecies.has(f.speciesId)) formsBySpecies.set(f.speciesId, []);
     formsBySpecies.get(f.speciesId).push(f);
   }
+
+  // 只有外觀不同的形態合併為一個：與一般樣子或前面已保留的形態資料相同者略過
+  await mapLimit([...formsBySpecies.keys()], 8, async (speciesId) => {
+    const list = formsBySpecies.get(speciesId).sort((a, b) => a.id - b.id);
+    const base = await getPokemon(speciesId);
+    if (KEEP_ALL_FORMS.has(base.species.name)) return;
+    const kept = [base];
+    const distinct = list.filter((f) => {
+      if (kept.some((k) => sameInBattle(f.pokemon, k))) return false;
+      kept.push(f.pokemon);
+      return true;
+    });
+    if (distinct.length) formsBySpecies.set(speciesId, distinct);
+    else formsBySpecies.delete(speciesId);
+  });
 
   // 有形態的物種，預設樣子也標上名稱（例如鬃岩狼人「白晝的樣子」）；沒有名稱的（如雷丘）就不標
   const defaultNames = new Map();
@@ -85,6 +106,38 @@ function guessSpecies(pokemonName, speciesByName) {
     if (id) return id;
   }
   return null;
+}
+
+// 種族值、屬性、招式都相同 → 對戰上沒有差別
+function sameInBattle(a, b) {
+  const stats = (p) => p.stats.map((s) => `${s.stat.name}:${s.base_stat}`).join(',');
+  const types = (p) => p.types.map((t) => t.type.name).join('/');
+  return stats(a) === stats(b) && types(a) === types(b) && sameMoves(a, b);
+}
+
+// 只比較兩者都有資料的版本群組（形態推出時間不同，舊作的招式資料自然不會有）
+function sameMoves(a, b) {
+  const byGroup = (p) => {
+    const map = new Map();
+    for (const m of p.moves) {
+      for (const d of m.version_group_details) {
+        const group = d.version_group.name;
+        if (!map.has(group)) map.set(group, new Set());
+        map.get(group).add(m.move.name);
+      }
+    }
+    return map;
+  };
+  const ma = byGroup(a);
+  const mb = byGroup(b);
+  const common = [...ma.keys()].filter((g) => mb.has(g));
+  const groups = common.length ? common : null;
+  const flatten = (map) => new Set(groups
+    ? groups.flatMap((g) => [...map.get(g)].map((name) => `${g}:${name}`))
+    : [...map.values()].flatMap((set) => [...set]));
+  const sa = flatten(ma);
+  const sb = flatten(mb);
+  return sa.size === sb.size && [...sa].every((x) => sb.has(x));
 }
 
 function inVersionGroups(pokemon, versionGroups) {
