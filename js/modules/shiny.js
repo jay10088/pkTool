@@ -7,7 +7,7 @@ import { AppStorage } from '../core/storage.js';
 import { isCollected, toggleCollected, countCollected } from '../core/shiny-collection.js';
 import { shinyLists } from './shiny-lists.js';
 import { wikiCredit } from '../core/credits.js';
-import { loadChampionsEntries, normalizeForm } from '../core/champions-versions.js';
+import { loadChampionsEntries, normalizeForm, dropMissingDefaults } from '../core/champions-versions.js';
 
 // 形態開關：每個圖鑑各自記住
 const formsKey = (list) => `shiny-forms:${list.id}`;
@@ -26,7 +26,7 @@ async function loadList(list, { forms = false, onProgress } = {}) {
       onProgress,
     })
     : species;
-  return versions ? sortByVersion(items, versions) : items;
+  return versions ? sortByVersion(forms ? dropMissingDefaults(items, versions) : items, versions) : items;
 }
 
 // ── 加入版本（冠軍）────────────────────────────

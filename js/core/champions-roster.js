@@ -4,7 +4,9 @@ import { mapLimit } from './pokeapi.js';
 import { loadDexSpecies } from './game-dexes.js';
 import { withForms } from './forms.js';
 import { pokemonInfo } from './battle-data.js';
-import { championsMegaFilter, loadChampionsEntries, normalizeForm } from './champions-versions.js';
+import {
+  championsMegaFilter, loadChampionsEntries, normalizeForm, dropMissingDefaults,
+} from './champions-versions.js';
 
 let rosterPromise = null;
 let progressListeners = new Set();
@@ -21,13 +23,13 @@ export function loadChampionsRoster(onProgress) {
       const [species, includeMega, entries] = await Promise.all([
         loadDexSpecies(['champions']), championsMegaFilter(), loadChampionsEntries(),
       ]);
-      const items = await withForms(species, {
+      const items = dropMissingDefaults(await withForms(species, {
         versionGroups: ['champions'],
         includeMega,
         // PokeAPI 尚未標上冠軍的形態（例如阿羅拉貓老大），以百科的清單補上
         alsoInclude: (speciesId, formName) => entries.some((e) => !e.mega && e.dex === speciesId
           && e.form && normalizeForm(e.form) === normalizeForm(formName)),
-      });
+      }), entries);
       const infos = await mapLimit(items, 10, (item) => pokemonInfo(item.id).catch(() => null), report);
       return infos
         .map((info, order) => info && { ...info, order, mega: /-mega(-|$)/.test(info.enName) })
