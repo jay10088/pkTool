@@ -96,7 +96,7 @@ export default function () {
             <tbody data-ref="body"></tbody>
           </table>
         </div>
-        <p class="hint">Lv.50 的速度實際數值。極速 = 速度 ${MAX_POINTS} 點＋加速度性格（膽小、爽朗等）；滿速 = ${MAX_POINTS} 點、性格不加減速度；無速 = 速度 0 點（沒投資）、性格不加減；零速 = 0 點＋減速度性格（勇敢、冷靜等），戲法空間用。↑↓ 為性格加減。名次依天梯排行，超級進化併入一般樣子。開啟「特性」會為葉綠素、悠游自如、輕裝等特性多列一行條件成立時的速度（古代活性、夸克充能只列速度種族值最高的寶可夢）。</p>
+        <p class="hint">「種族值」是寶可夢本身的速度種族值（灰字），右邊四欄才是 Lv.50 的速度實際數值；排序看綠色粗體那一欄（平常是極速，戲法空間時是零速），我的寶可夢也是以實際速度插在這一欄。輸入「比較速度」或點一下我的寶可夢，比它先動的數值會標紅、同速標黃。極速 = 速度 ${MAX_POINTS} 點＋加速度性格（膽小、爽朗等）；滿速 = ${MAX_POINTS} 點、性格不加減速度；無速 = 速度 0 點（沒投資）、性格不加減；零速 = 0 點＋減速度性格（勇敢、冷靜等），戲法空間用。↑↓ 為性格加減。名次依天梯排行，超級進化併入一般樣子。開啟「特性」會為葉綠素、悠游自如、輕裝等特性多列一行條件成立時的速度（古代活性、夸克充能只列速度種族值最高的寶可夢）。</p>
         <p class="credit">${battleCredit()}</p>
       </section>
     `,
@@ -154,7 +154,11 @@ export default function () {
       markerAt = list.findIndex((r) => (state.trickRoom ? r.sort > state.mine : r.sort < state.mine));
       if (markerAt < 0) markerAt = list.length;
     }
-    const marker = `<tr class="speed-marker"><td colspan="${cols}">▶ 比較速度 ${state.mine}</td></tr>`;
+    // 我的寶可夢／比較速度的列：名字佔前面幾欄，數值放在「排序用的那一欄」底下，跟對手同一欄比較
+    const lead = state.view === 'group' ? 2 : 3;
+    const keyIndex = TIERS.indexOf(key);
+    const valueCells = (value) => TIERS.map((t, i) => `<td class="is-num${i === keyIndex ? ' is-key' : ''}">${i === keyIndex ? `<b>${value}</b>` : ''}</td>`).join('');
+    const marker = `<tr class="speed-marker" data-target="${state.mine}"><td colspan="${lead}">▶ 比較速度</td>${valueCells(state.mine)}</tr>`;
 
     // 我的隊伍：依實際速度（套用修正後）插在對應位置
     const mult = MODIFIERS.find((m) => m.id === state.mod).mult;
@@ -163,17 +167,27 @@ export default function () {
       const a = state.abilities && t.ability;
       return [{ ...t, value }, ...(a ? [{ ...t, value: Math.floor(value * a.mult), tag: `${a.name}・${a.when} ×${a.mult}` }] : [])];
     });
+    if (mineRows.some((t) => t.value === state.mine)) markerAt = -1; // 比較的就是我的寶可夢：那一列已標示，不再多一列
     const before = (value, r) => (state.trickRoom ? value <= r.sort : value >= r.sort);
     const mineAt = (i) => mineRows
       .filter((t) => (i === list.length || before(t.value, list[i])) && (i === 0 || !before(t.value, list[i - 1])))
-      .map((t) => `<tr class="speed-mine"><td colspan="${cols}">
-        <img src="${spriteUrl(t.id)}" alt="" width="32" height="32">★ 我的 ${esc(t.name)}${t.tag ? `<small class="speed-ability">${esc(t.tag)}</small>` : ''}　<b>${t.value}</b></td></tr>`).join('');
+      .map((t) => `<tr class="speed-mine${t.value === state.mine ? ' is-target' : ''}" data-target="${t.value}" title="點一下：以這個速度比較">
+        <td colspan="${lead}"><img src="${spriteUrl(t.id)}" alt="" width="32" height="32">★ ${esc(t.name)}${t.tag ? `<small class="speed-ability">${esc(t.tag)}</small>` : ''}</td>${valueCells(t.value)}</tr>`).join('');
 
-    const tierCells = (mon, ability) => TIERS.map((t) => `<td class="is-num ${t === key ? 'is-key' : ''}">${speedOf(mon, t, ability)}</td>`).join('');
+    // 有比較速度時：比我先動的格子標紅、同速標黃（戲法空間時慢的先動）
+    const versus = (v) => {
+      if (!state.mine) return '';
+      if (v === state.mine) return ' is-tie';
+      return (state.trickRoom ? v < state.mine : v > state.mine) ? ' is-ahead' : '';
+    };
+    const tierCells = (mon, ability) => TIERS.map((t) => {
+      const v = speedOf(mon, t, ability);
+      return `<td class="is-num${t === key ? ' is-key' : ''}${versus(v)}">${v}</td>`;
+    }).join('');
     const tierHeads = TIERS.map((t) => `<th class="is-num" data-tier="${t.id}">${t.label}<small>${t.note}</small></th>`).join('');
 
     if (state.view === 'group') {
-      $('head').innerHTML = `<tr><th class="is-num">種族</th><th>寶可夢</th>${tierHeads}</tr>`;
+      $('head').innerHTML = `<tr><th class="is-num">種族值</th><th>寶可夢</th>${tierHeads}</tr>`;
       $('body').innerHTML = groups.map((g, i) => `${mineAt(i)}${i === markerAt ? marker : ''}<tr class="speed-group${g.ability ? ' is-ability' : ''}">
         <td class="is-num speed-base">${g.base}${g.ability ? `<small class="speed-ability">特性 ×${g.ability.mult}</small>` : ''}</td>
         <td><div class="speed-mons">${g.members.map((r) => {
@@ -187,7 +201,7 @@ export default function () {
       return;
     }
 
-    $('head').innerHTML = `<tr><th>名次</th><th>名稱</th><th class="is-num">種族</th>${tierHeads}</tr>`;
+    $('head').innerHTML = `<tr><th>名次</th><th>名稱</th><th class="is-num">種族值</th>${tierHeads}</tr>`;
     $('body').innerHTML = rows.map((r, i) => {
       const rank = rankOf(r.mon);
       const tag = r.ability ? `<small class="speed-ability">${esc(r.ability.name)}・${esc(r.ability.when)} ×${r.ability.mult}</small>` : '';
@@ -195,7 +209,7 @@ export default function () {
         <td class="col-rank">${rank ? `#${rank}` : '—'}</td>
         <td class="col-name"><a href="${monHref(r.mon.id, 'dex')}">
           <img src="${spriteUrl(r.mon.id)}" alt="" width="40" height="40" loading="lazy"><span>${esc(displayName(r.mon))}${tag}</span></a></td>
-        <td class="is-num">${r.mon.stats.speed}</td>
+        <td class="is-num speed-base">${r.mon.stats.speed}</td>
         ${tierCells(r.mon, r.ability)}
       </tr>`;
     }).join('') + mineAt(rows.length) + (markerAt === rows.length ? marker : '');
@@ -226,6 +240,15 @@ export default function () {
     render();
   });
   $('mine').addEventListener('input', (e) => { state.mine = Number(e.target.value) || null; render(); });
+  // 點「我的」那一列：用它的速度當比較速度（再點一次取消）
+  $('body').addEventListener('click', (e) => {
+    const row = e.target.closest('.speed-mine');
+    if (!row) return;
+    const v = Number(row.dataset.target);
+    state.mine = state.mine === v ? null : v;
+    $('mine').value = state.mine ?? '';
+    render();
+  });
 
   // 我的隊伍成員的速度特性：古代活性、夸克充能看實際能力值（HP 以外速度最高）
   const memberAbility = (rule, d) => {

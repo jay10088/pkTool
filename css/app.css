@@ -2029,9 +2029,23 @@ tr.is-top .col-rank {
 }
 
 /* 同速分組：同一種族值的寶可夢圖示排在同一格 */
+/* 種族值不是實際速度：灰色小字，避免跟右邊的實際數值混在一起 */
+.speed-table .speed-base,
 .speed-group .speed-base {
-  font-weight: 800;
-  font-size: 1rem;
+  font-weight: normal;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* 跟比較速度相比：比我先動標紅、同速標黃 */
+.speed-table td.is-ahead {
+  background: #fde7e4;
+  color: #b3261e;
+}
+
+.speed-table td.is-tie {
+  background: #fff3cd;
+  color: #8a6100;
 }
 
 .speed-mons {
@@ -2070,7 +2084,7 @@ tr.is-top .col-rank {
 }
 
 .speed-marker td {
-  padding: 6px 16px;
+  padding: 6px 8px;
   background: var(--primary-soft);
   color: var(--primary-dark);
   font-weight: 700;
@@ -2957,10 +2971,27 @@ a.chip {
 }
 
 .speed-mine td {
-  padding: 2px 16px;
+  padding: 2px 8px;
   background: #fff8e1;
   color: var(--text);
   font-weight: 600;
+}
+
+.speed-mine {
+  cursor: pointer;
+}
+
+.speed-mine.is-target td {
+  background: #ffe9a8;
+  box-shadow: inset 0 2px 0 #e0b84a, inset 0 -2px 0 #e0b84a;
+}
+
+.speed-mine td:first-child,
+.speed-marker td:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 0; /* 名字太長時截斷，不撐寬表格 */
 }
 
 .speed-mine img {

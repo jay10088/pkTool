@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pwa-cache-v66';
+const CACHE_NAME = 'pwa-cache-v68';
 // PokeAPI 資料與圖片：內容幾乎不變，獨立快取，App 升版時不清除
 const API_CACHE = 'pokeapi-cache';
 const SPRITE_CACHE = 'pokeapi-sprites';

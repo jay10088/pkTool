@@ -15,6 +15,7 @@ import {
 import { AppStorage } from '../../core/storage.js';
 import { loadReferenceTeams } from '../../core/vgcpastes.js';
 import { esc, dateText, typeChip, typeIcon, getFormat } from '../battle/ui.js';
+import { openPokeDetail } from '../../core/poke-detail.js';
 import { toast, copyText, memberPlateHtml } from './team-card.js';
 
 // 性格表：列＝提升的能力、欄＝下降的能力；對角線是無加減的五種（遊戲固定的對應）
@@ -267,6 +268,7 @@ async function renderEditor(id) {
           <div class="mon-types">${info.types.map(typeChip).join('')}</div>
           <div class="slot-head-actions">
             <button class="chip" data-act="change">更換寶可夢</button>
+            <button class="chip" data-act="stats">種族值</button>
             <button class="chip is-danger" data-act="remove">移除</button>
           </div>
         </div>
@@ -529,6 +531,8 @@ async function renderEditor(id) {
           });
         });
       }
+      // 種族值：從下方滑出的資訊卡（跟圖鑑點寶可夢一樣）
+      if (act === 'stats') openPokeDetail({ id: info.id, speciesId: info.speciesId, formName: info.formName });
       if (act === 'remove') {
         team.members[current] = emptyMember();
         changed();
