@@ -12,6 +12,12 @@ import { loadChampionsEntries, normalizeForm, dropMissingDefaults } from '../cor
 // 形態開關：每個圖鑑各自記住
 const formsKey = (list) => `shiny-forms:${list.id}`;
 
+// 色違收集只列一種的物種：南瓜精、南瓜怪人的各尺寸外觀相同（種族值不同，對戰名單仍分開）
+const SINGLE_FORM_SPECIES = new Set([710, 711]);
+const collapseSingleForm = (items) => items
+  .filter((i) => !SINGLE_FORM_SPECIES.has(i.speciesId) || i.id === i.speciesId)
+  .map((i) => (SINGLE_FORM_SPECIES.has(i.speciesId) ? { ...i, formName: undefined } : i));
+
 // 依設定合併一個或多個 PokeAPI 圖鑑（依圖鑑內編號排序、去除重複）；forms 為 true 時加入形態
 async function loadList(list, { forms = false, onProgress } = {}) {
   const species = await loadDexSpecies(list.dexes);
@@ -26,7 +32,8 @@ async function loadList(list, { forms = false, onProgress } = {}) {
       onProgress,
     })
     : species;
-  return versions ? sortByVersion(forms ? dropMissingDefaults(items, versions) : items, versions) : items;
+  const shown = forms ? collapseSingleForm(versions ? dropMissingDefaults(items, versions) : items) : items;
+  return versions ? sortByVersion(shown, versions) : shown;
 }
 
 // ── 加入版本（冠軍）────────────────────────────
