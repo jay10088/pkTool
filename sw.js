@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pwa-cache-v42';
+const CACHE_NAME = 'pwa-cache-v47';
 // PokeAPI 資料與圖片：內容幾乎不變，獨立快取，App 升版時不清除
 const API_CACHE = 'pokeapi-cache';
 const SPRITE_CACHE = 'pokeapi-sprites';
@@ -35,6 +35,9 @@ const ASSETS_TO_CACHE = [
   './js/core/my-teams.js',
   './js/core/trends.js',
   './js/core/vgcpastes.js',
+  './js/core/csv.js',
+  './js/core/egg-sheet.js',
+  './js/core/egg-script.js',
   './js/modules/registry.js',
   './js/modules/home.js',
   './js/modules/dex.js',

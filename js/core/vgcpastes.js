@@ -4,6 +4,7 @@
 // 顯示處要標註來源（見 credits.js 的 vgcpastesCredit）。
 import { parseShowdown } from './my-teams.js';
 import { pokemonIdOf } from './battle-data.js';
+import { parseCsv } from './csv.js';
 
 export const SHEET_ID = '1axlwmzPA49rYkqXh7zHvAtSP-TKbM0ijGYBPRflLSWw';
 export const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit`;
@@ -11,24 +12,6 @@ export const VGCPASTES_URL = 'https://x.com/VGCPastes';
 // 每個規則一個分頁：「Champions M-D」「Champions M-C」…
 const REGULATIONS = ['M-D', 'M-C', 'M-B', 'M-A'];
 const sheetUrl = (regulation) => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(`Champions ${regulation}`)}`;
-
-// RFC 4180 的 CSV（欄位可含引號、逗號、換行）
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = '';
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; } else if (c === '"') quoted = false;
-      else field += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ',') { row.push(field); field = ''; } else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; } else if (c !== '\r') field += c;
-  }
-  if (field || row.length) { row.push(field); rows.push(row); }
-  return rows;
-}
 
 /**
  * 依表頭找欄位（試算表調整欄位時不會整個壞掉）。

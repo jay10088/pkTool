@@ -40,6 +40,11 @@ body {
 }
 
 .app-header h1 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   margin: 0;
   font-size: 1.25rem;
   color: var(--primary-dark);
@@ -125,6 +130,23 @@ body {
 }
 
 .back-btn:active {
+  background: var(--border);
+}
+
+/* 右上角：回到首頁 */
+.home-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: -6px;
+  border-radius: 50%;
+  color: var(--primary-dark);
+}
+
+.home-btn:active {
   background: var(--border);
 }
 
@@ -3149,4 +3171,417 @@ a.chip {
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+/* ── 蛋種清單 ─────────────────────────────── */
+.egg-setup h2 {
+  margin-bottom: 8px;
+}
+
+.egg-steps {
+  margin: 0 0 16px;
+  padding-left: 1.3em;
+  color: var(--text-muted);
+}
+
+.egg-steps li + li {
+  margin-top: 8px;
+}
+
+.egg-steps .btn {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 4px;
+  text-decoration: none;
+}
+
+.egg-link {
+  display: flex;
+  gap: 8px;
+}
+
+.egg-link input,
+.egg-tools input,
+.egg-tools select {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.egg-error {
+  margin: 8px 0 0;
+  color: #c62828;
+  font-size: 0.85rem;
+}
+
+.egg-error[hidden] {
+  display: none;
+}
+
+.egg-summary {
+  margin-bottom: 12px;
+}
+
+.egg-total {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+.egg-total b {
+  color: var(--primary-dark);
+  font-size: 1.15rem;
+}
+
+/* 球種：7 欄格子，點一下篩選 */
+.egg-balls {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.egg-ball {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 4px 0 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.7rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.egg-ball b {
+  color: var(--primary-dark);
+  font-size: 0.85rem;
+}
+
+.egg-ball[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.egg-tools {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.egg-tools select {
+  flex: 0 0 auto;
+  width: 7.5em;
+}
+
+.egg-status {
+  margin: 8px 0 4px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.egg-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.egg-list > li + li {
+  border-top: 1px solid var(--border);
+}
+
+.egg-item summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.egg-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.egg-sprite {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  margin: -4px 0;
+  image-rendering: pixelated;
+  opacity: 0.45;
+  filter: grayscale(0.6);
+}
+
+.egg-item.is-owned .egg-sprite {
+  opacity: 1;
+  filter: none;
+}
+
+.egg-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.egg-name b {
+  font-weight: 600;
+}
+
+.egg-item.is-owned .egg-name b {
+  color: var(--primary-dark);
+}
+
+.egg-name small {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+/* 已收集的球：最多兩排，靠右 */
+.egg-owned {
+  flex: 0 1 auto;
+  max-width: 50%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1px;
+}
+
+.egg-none {
+  color: var(--border);
+}
+
+.egg-detail {
+  padding: 4px 0 12px;
+}
+
+.egg-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.egg-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 0;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 0.66rem;
+  line-height: 1.2;
+}
+
+.egg-cell img {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+
+.egg-cell.is-owned {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.egg-cell.is-owned img {
+  opacity: 1;
+  filter: none;
+}
+
+.egg-detail dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+}
+
+.egg-detail dt {
+  color: var(--text-muted);
+}
+
+.egg-detail dd {
+  margin: 0;
+}
+
+.egg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.egg-actions a.chip {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* 蛋種：在 App 勾選 */
+button.egg-cell {
+  border: 0;
+  font: inherit;
+  font-size: 0.66rem;
+  cursor: pointer;
+}
+
+button.egg-cell:active {
+  transform: scale(0.94);
+}
+
+button.egg-cell.is-saving {
+  animation: egg-saving 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes egg-saving {
+  to { opacity: 0.55; }
+}
+
+.egg-grid.is-writable .egg-cell {
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.egg-grid.is-writable .egg-cell.is-owned {
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.egg-tip {
+  margin: 8px 0 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.egg-status.is-error {
+  color: #c62828;
+}
+
+.egg-write {
+  margin-top: 12px;
+}
+
+.egg-write > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.egg-write > summary::-webkit-details-marker {
+  display: none;
+}
+
+.egg-write > summary h2 {
+  margin: 0;
+}
+
+.egg-write-state {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.egg-write-state.is-on {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.egg-write-body {
+  margin-top: 12px;
+}
+
+.egg-write-body small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.egg-write-body .egg-steps .chip {
+  margin-top: 6px;
+}
+
+.egg-field {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.egg-field input {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 4px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.egg-token {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.egg-token input {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.egg-token .chip {
+  margin-top: 4px;
+}
+
+/* 蛋種：移到最下方／回到最上方 */
+.egg-jump {
+  position: fixed;
+  right: 16px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 20;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+  box-shadow: 0 3px 10px rgba(27, 94, 32, 0.3);
+  cursor: pointer;
+}
+
+.egg-jump:active {
+  background: var(--primary-dark);
+}
+
+.egg-jump[hidden] {
+  display: none;
+}
+
+@media (min-width: 760px) {
+  .egg-jump {
+    right: calc(50% - 360px + 16px);
+  }
 }
