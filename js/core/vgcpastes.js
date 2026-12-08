@@ -92,7 +92,7 @@ export function teamIds(team) {
 
 const pasteCache = new Map();
 /**
- * 從 pokepast.es 取得完整配置，轉成我的隊伍的成員格式（含能力點數）。
+ * 從 pokepast.es 取得完整配置，轉成我的隊伍的成員格式（含努力值）。
  * @returns {Promise<{ members: object[], text: string }>}
  */
 export function loadPaste(url) {

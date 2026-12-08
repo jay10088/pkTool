@@ -1,7 +1,7 @@
 // 隊伍板塊：
 //   #/teams                   功能入口
 //   #/teams/mine[/{id}]       我的隊伍（自建、匯入；之後的計算機、速度線會用到）
-//   #/teams/reference         參考隊伍（VGCPastes：租借碼、Pokepaste、能力點數）
+//   #/teams/reference         參考隊伍（VGCPastes：租借碼、Pokepaste、努力值）
 //   #/teams/trends[/{期}]     推薦隊伍（每週趨勢：熱門寶可夢、崛起組合、最大賽事）
 //   #/teams/events[/{id}]     大賽隊伍（Limitless 線上賽事）
 import { renderPage } from '../core/layout.js';

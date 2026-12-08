@@ -1,6 +1,6 @@
 // 寶可夢頁：上方是基本資料（圖、屬性、特性、形態切換、前後一隻），下方分兩個分頁
-//   圖鑑資料：能力值計算（能力點數＋性格）、特性說明、屬性相剋、身高體重
-//   對戰統計：天梯的持有物、特性、招式、配點、性格、常見隊友，以及大賽同隊率
+//   圖鑑資料：能力值計算（努力值＋性格）、特性說明、屬性相剋、身高體重
+//   對戰統計：天梯的持有物、特性、招式、努力值、性格、常見隊友，以及大賽同隊率
 import { renderPage } from '../../core/layout.js';
 import { previousHash } from '../../core/router.js';
 import {
@@ -219,13 +219,13 @@ async function renderDexTab(box, { info, pokemon, abilities }) {
             <span class="calc-points">
               <button data-act="zero" aria-label="歸零">0</button>
               <button data-act="dec" aria-label="減少">−</button>
-              <input type="number" inputmode="numeric" min="0" max="${MAX_POINTS}" value="0" aria-label="${esc(statLabel(key))}能力點數">
+              <input type="number" inputmode="numeric" min="0" max="${MAX_POINTS}" value="0" aria-label="${esc(statLabel(key))}努力值">
               <button data-act="inc" aria-label="增加">＋</button>
               <button data-act="max" aria-label="加到最多">${MAX_POINTS}</button>
             </span>
           </div>`).join('')}
       </div>
-      <p class="calc-foot"><span>種族值合計 <b>${baseTotal}</b></span><span>Lv.50・能力點數每項最多 ${MAX_POINTS}、合計 ${TOTAL_POINTS}</span></p>
+      <p class="calc-foot"><span>種族值合計 <b>${baseTotal}</b></span><span>Lv.50・努力值每項最多 ${MAX_POINTS}、合計 ${TOTAL_POINTS}</span></p>
     `, { className: 'is-wide' })}
 
     ${cardHtml('特性', `
@@ -253,7 +253,7 @@ function mountCalculator(box, info, natures) {
   function update() {
     const nature = natures.find((n) => n.id === natureSelect.value);
     const used = points.reduce((a, b) => a + b, 0);
-    box.querySelector('[data-ref="sp"]').textContent = `能力點數 ${used} / ${TOTAL_POINTS}`;
+    box.querySelector('[data-ref="sp"]').textContent = `努力值 ${used} / ${TOTAL_POINTS}`;
     rows.forEach((row, i) => {
       const key = STAT_KEYS[i];
       const mult = !nature || nature.up === nature.down ? 1 : nature.up === key ? 1.1 : nature.down === key ? 0.9 : 1;
@@ -368,36 +368,51 @@ async function renderStatsTab(box, { info }) {
   loadStats(getFormat());
 }
 
-function usageRows(rows, label) {
+// 只列前幾名時，剩下的比例（不到 0.5% 視為 0，不顯示）
+function restPct(rows) {
+  const rest = 100 - rows.reduce((sum, r) => sum + r.pct, 0);
+  return rest >= 0.5 ? rest : 0;
+}
+
+/** other：最後補一列「其他」（各項加總為 100% 的資料才用；招式每隻 4 招，不適用） */
+function usageRows(rows, label, { other = false } = {}) {
+  const rest = other ? restPct(rows) : 0;
   return `<ul class="usage-list">${rows.map((r) => `
     <li>
       <span class="usage-name">${label(r)}</span>
       ${usageBar(r.pct)}
       <span class="usage-value">${pctText(r.pct)}</span>
-    </li>`).join('')}</ul>`;
+    </li>`).join('')}${rest ? `
+    <li class="is-other">
+      <span class="usage-name">其他</span>
+      ${usageBar(rest)}
+      <span class="usage-value">${pctText(rest)}</span>
+    </li>` : ''}</ul>`;
 }
 
 function statsCards(d, statLabels) {
   const shortLabel = (i) => esc(statLabels[i]);
   const cards = [];
   if (d.items.length) {
-    cards.push(cardHtml('持有物', usageRows(d.items, (r) => `${r.sprite ? `<img class="item-icon" src="${r.sprite}" alt="" width="24" height="24" loading="lazy">` : ''}${esc(r.name)}`), { count: `前 ${d.items.length} 種` }));
+    cards.push(cardHtml('持有物', usageRows(d.items, (r) => `${r.sprite ? `<img class="item-icon" src="${r.sprite}" alt="" width="24" height="24" loading="lazy">` : ''}${esc(r.name)}`, { other: true }), { count: `前 ${d.items.length} 種` }));
   }
-  if (d.abilities.length) cards.push(cardHtml('特性', usageRows(d.abilities, (r) => esc(r.name)), { count: `${d.abilities.length} 種` }));
+  if (d.abilities.length) cards.push(cardHtml('特性', usageRows(d.abilities, (r) => esc(r.name), { other: true }), { count: `${d.abilities.length} 種` }));
   if (d.moves.length) cards.push(cardHtml('招式', usageRows(d.moves, (r) => `${typeIcon(r.type)}${esc(r.name)}`), { count: `前 ${d.moves.length} 招` }));
   if (d.spreads.length) {
-    cards.push(cardHtml('配點', `
+    cards.push(cardHtml('努力值', `
       <table class="spread-table">
         <thead><tr>${STAT_KEYS.map((_, i) => `<th>${shortLabel(i)}</th>`).join('')}<th colspan="2">使用率</th></tr></thead>
         <tbody>${d.spreads.map((s) => `
           <tr>${s.points.map((p) => `<td class="${p ? '' : 'is-zero'}">${p}</td>`).join('')}
             <td class="spread-bar">${usageBar(s.pct)}</td><td class="usage-value">${pctText(s.pct)}</td></tr>`).join('')}
+        ${restPct(d.spreads) ? `<tr class="is-other"><td colspan="${STAT_KEYS.length}">其他組合</td>
+            <td class="spread-bar">${usageBar(restPct(d.spreads))}</td><td class="usage-value">${pctText(restPct(d.spreads))}</td></tr>` : ''}
         </tbody>
       </table>`, { count: `前 ${d.spreads.length} 組`, className: 'is-wide' }));
   }
   if (d.natures.length) {
     cards.push(cardHtml('性格', usageRows(d.natures, (r) => `${esc(r.name)}${r.up && r.up.id !== r.down?.id
-      ? `<small class="nature-up">${esc(r.up.name)}↑</small><small class="nature-down">${esc(r.down.name)}↓</small>` : ''}`), { count: `前 ${d.natures.length} 種` }));
+      ? `<small class="nature-up">${esc(r.up.name)}↑</small><small class="nature-down">${esc(r.down.name)}↓</small>` : ''}`, { other: true }), { count: `前 ${d.natures.length} 種` }));
   }
   if (d.teammates.length) {
     cards.push(cardHtml('常見隊友（天梯）', `

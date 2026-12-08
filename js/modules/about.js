@@ -73,7 +73,7 @@ export default function () {
           </div>
           <div>
             <dt>${link('https://pokepast.es/', 'pokepast.es')}</dt>
-            <dd>參考隊伍的完整配置（道具、特性、性格、招式、能力點數）。</dd>
+            <dd>參考隊伍的完整配置（道具、特性、性格、招式、努力值）。</dd>
           </div>
         </dl>
       </section>

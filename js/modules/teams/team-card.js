@@ -1,11 +1,11 @@
 // 隊伍卡片（大賽、推薦隊伍共用）：六隻縮圖、賽事與名次、瀏覽配置、複製 Showdown 格式、加入我的隊伍
 import { spriteUrl } from '../../core/pokeapi.js';
 import {
-  pokemonIdOf, pokemonInfo, displayName, statName, STAT_KEYS,
+  pokemonIdOf, pokemonInfo, displayName, statName, STAT_KEYS, MAX_POINTS,
 } from '../../core/battle-data.js';
 import { megaIdOf, tournamentUrl } from '../../core/tournaments.js';
 import {
-  memberFromLimitless, describeMember, toShowdown, newTeam, saveTeam,
+  memberFromLimitless, describeMember, toShowdown, newTeam, saveTeam, fillTeamFromLadder,
 } from '../../core/my-teams.js';
 import { monHref, typeIcon, esc, pctText } from '../battle/ui.js';
 
@@ -82,7 +82,7 @@ export async function copyText(text) {
   }
 }
 
-/** 單隻寶可夢的配置（道具、特性、性格、招式；有能力點數時一併顯示） */
+/** 單隻寶可夢的配置（道具、特性、性格、招式；有努力值時一併顯示） */
 export async function memberDetailHtml(member) {
   const d = await describeMember(member).catch(() => null);
   if (!d) return '';
@@ -97,10 +97,53 @@ export async function memberDetailHtml(member) {
     <dl>
       ${d.item ? `<div><dt>道具</dt><dd>${d.item.sprite ? `<img class="item-icon" src="${d.item.sprite}" alt="" width="24" height="24">` : ''}${esc(d.item.name)}</dd></div>` : ''}
       ${d.ability ? `<div><dt>特性</dt><dd>${esc(d.ability)}</dd></div>` : ''}
-      ${points ? `<div><dt>點數</dt><dd>${esc(points)}</dd></div>` : ''}
+      ${points ? `<div><dt>努力值</dt><dd>${esc(points)}</dd></div>` : ''}
       ${d.nature ? `<div><dt>性格</dt><dd>${esc(d.nature.name)}${d.nature.up && d.nature.up.id !== d.nature.down?.id ? `<small class="nature-up">${esc(d.nature.up.name)}↑</small><small class="nature-down">${esc(d.nature.down.name)}↓</small>` : ''}</dd></div>` : ''}
     </dl>
     <ul class="team-moves">${d.moves.map((m) => `<li>${typeIcon(m.type)}${esc(m.name)}</li>`).join('')}</ul>
+  </li>`;
+}
+
+/**
+ * 整隊預覽的橫向名牌（類似遊戲內的隊伍一覽），同時含兩種內容，由外層 data-view 切換：
+ *   能力：左邊特性、道具、性格，右邊四個招式
+ *   狀態：六項 Lv.50 能力值＋努力值條（性格提升 ▲、下降 ▼）
+ * @param {number} no 第幾隻（1–6），顯示在右下角
+ */
+export async function memberPlateHtml(member, no) {
+  const d = await describeMember(member).catch(() => null);
+  if (!d) return '';
+  const labels = await Promise.all(STAT_KEYS.map(statName)).catch(() => STAT_KEYS);
+  const boosted = d.nature?.up && d.nature.up.id !== d.nature.down?.id;
+  const nature = d.nature
+    ? `${esc(d.nature.name)}${boosted ? `<small>${esc(d.nature.up.name)}↑ ${esc(d.nature.down.name)}↓</small>` : ''}`
+    : '';
+  const moves = [...d.moves, ...Array(4).fill(null)].slice(0, 4);
+  const mark = (key) => (!boosted ? ''
+    : key === d.nature.up.id ? '<i class="is-up" title="性格提升">▲</i>'
+      : key === d.nature.down.id ? '<i class="is-down" title="性格下降">▼</i>' : '');
+  return `<li class="plate">
+    <a class="plate-head" href="${monHref(d.info.id, 'stats')}">
+      <img src="${spriteUrl(d.info.id)}" alt="" width="48" height="48" loading="lazy">
+      <b>${esc(displayName(d.info))}</b>
+      <span class="plate-types">${d.info.types.map(typeIcon).join('')}</span>
+    </a>
+    <div class="plate-info">
+      <p class="plate-line">${d.ability ? esc(d.ability) : '<span class="plate-empty">未選特性</span>'}</p>
+      <p class="plate-line">${d.item?.sprite ? `<img src="${d.item.sprite}" alt="" width="24" height="24">` : ''}${d.item ? esc(d.item.name) : '<span class="plate-empty">無道具</span>'}</p>
+      ${nature ? `<p class="plate-line plate-nature">${nature}</p>` : ''}
+    </div>
+    <ul class="plate-moves">${moves.map((m) => (m
+      ? `<li>${typeIcon(m.type)}<span>${esc(m.name)}</span></li>`
+      : '<li class="plate-empty">—</li>')).join('')}</ul>
+    <dl class="plate-stats">${STAT_KEYS.map((key, i) => {
+      const pts = member.points?.[i] || 0;
+      return `<div>
+        <dt>${esc(labels[i])}${mark(key)}</dt>
+        <dd><b>${d.stats[i]}</b><span class="plate-meter"><span style="width:${(pts / MAX_POINTS) * 100}%"></span></span><span class="plate-pts">${pts}</span></dd>
+      </div>`;
+    }).join('')}</dl>
+    <span class="plate-no" aria-hidden="true">${no}</span>
   </li>`;
 }
 
@@ -135,7 +178,7 @@ export function bindTeamCards(root) {
       btn.disabled = true;
       const members = await Promise.all(s.team.map(memberFromLimitless));
       const name = `${s.player}${s.tournament ? `・${s.tournament.name}` : ''}`.slice(0, 40);
-      const team = newTeam(name, members);
+      const team = await fillTeamFromLadder(newTeam(name, members));
       team.source = s.tournament ? tournamentUrl(s.tournament.id) : '';
       saveTeam(team);
       btn.disabled = false;

@@ -124,7 +124,10 @@ function renderList(sheet) {
         <button class="chip" data-ref="reload">重新整理</button>
         <button class="chip" data-ref="unlink">更換試算表</button>
       </p>
-      <button class="egg-jump" type="button" data-ref="jump" aria-label="移到最下方" hidden>↓</button>
+      <div class="egg-fab">
+        <button class="egg-refresh" type="button" data-ref="refresh" aria-label="重新整理" title="重新整理">⟳</button>
+        <button class="egg-jump" type="button" data-ref="jump" aria-label="移到最下方" hidden>↓</button>
+      </div>
     `,
   });
   const $ = (ref) => page.querySelector(`[data-ref="${ref}"]`);
@@ -336,6 +339,14 @@ function renderList(sheet) {
   });
 
   $('reload').addEventListener('click', () => load(true));
+  // 右下角浮動的重新整理（在移到最下方按鈕上面）：讀取時轉圈，重複點不會重複讀
+  $('refresh').addEventListener('click', async () => {
+    const btn = $('refresh');
+    if (btn.classList.contains('is-loading')) return;
+    btn.classList.add('is-loading');
+    await load(true);
+    btn.classList.remove('is-loading');
+  });
   $('unlink').addEventListener('click', () => {
     if (!confirm('要取消連結這份試算表嗎？試算表本身不會被刪除。')) return;
     clearSheet();

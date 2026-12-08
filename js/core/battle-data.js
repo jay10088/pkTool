@@ -1,4 +1,4 @@
-// 冠軍（Pokémon Champions）天梯對戰數據：使用率排名、招式、道具、特性、性格、能力點數、隊友。
+// 冠軍（Pokémon Champions）天梯對戰數據：使用率排名、招式、道具、特性、性格、努力值、隊友。
 //
 // 來源：championsbattledata.com（第三方，非官方；整理自 Pokémon HOME 天梯每日快照）
 // 文件：https://championsbattledata.com/api_guide　使用規則：https://championsbattledata.com/api-rules/
@@ -18,7 +18,7 @@ export const FORMATS = [
 ];
 export const formatLabel = (id) => FORMATS.find((f) => f.id === id)?.label ?? id;
 
-// 能力點數欄位 → PokeAPI 的能力名稱（依遊戲中的顯示順序）
+// 努力值欄位 → PokeAPI 的能力名稱（依遊戲中的顯示順序）
 export const STAT_KEYS = ['hp', 'attack', 'defense', 'special-attack', 'special-defense', 'speed'];
 const POINT_FIELDS = ['hp_points', 'attack_points', 'defense_points', 'sp_atk_points', 'sp_def_points', 'speed_points'];
 // API 的性格升降欄位（英文縮寫）→ PokeAPI 的能力名稱
@@ -27,7 +27,7 @@ const STAT_ABBR = {
 };
 
 // ── 冠軍的能力值公式（等級 50）─────────────────────
-// 冠軍沒有個體值、努力值，改為「能力點數」：每項最多 32、合計 66，1 點 = 能力值 +1。
+// 冠軍沒有個體值、努力值，改為「能力點數」：每項最多 32、合計 66，1 點 = 能力值 +1（App 畫面上一律稱「努力值」）。
 // 以 API 的 metadata 驗證：噴火龍 HP 78 → 153（+75）、速度 100 → 120（+20），即個體值固定 31。
 export const MAX_POINTS = 32;
 export function statValue(base, points = 0, nature = 1, isHp = false) {

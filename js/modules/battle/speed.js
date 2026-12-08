@@ -1,6 +1,6 @@
 // 速度線：冠軍寶可夢在等級 50 的速度（含可用的超級進化），可套用順風、講究圍巾，或依戲法空間反向排序。
 // 開啟「特性」後，擁有改變速度特性的寶可夢會多一列「條件成立時」的速度（例如葉綠素在晴天 ×2）。
-// 速度 = (種族值 + 20 + 能力點數) × 性格，見 battle-data.js 的 statValue。
+// 速度 = (種族值 + 20 + 努力值) × 性格，見 battle-data.js 的 statValue。
 import { renderPage } from '../../core/layout.js';
 import { spriteUrl } from '../../core/pokeapi.js';
 import { getRankings, statValue, displayName, MAX_POINTS, formatLabel } from '../../core/battle-data.js';

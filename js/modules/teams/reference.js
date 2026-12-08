@@ -1,10 +1,10 @@
 // 參考隊伍：VGCPastes Repository 的隊伍（依規則分頁），可搜尋、以寶可夢篩選，
-// 瀏覽配置（含能力點數）、複製租借碼／Showdown 格式、加入我的隊伍。
+// 瀏覽配置（含努力值）、複製租借碼／Showdown 格式、加入我的隊伍。
 import { renderPage } from '../../core/layout.js';
 import { spriteUrl, mapLimit } from '../../core/pokeapi.js';
 import { pokemonInfo, displayName, itemInfo } from '../../core/battle-data.js';
 import { loadReferenceTeams, teamIds, loadPaste } from '../../core/vgcpastes.js';
-import { newTeam, saveTeam, memberFromLimitless } from '../../core/my-teams.js';
+import { newTeam, saveTeam, memberFromLimitless, fillTeamFromLadder } from '../../core/my-teams.js';
 import { vgcpastesCredit } from '../../core/credits.js';
 import { AppStorage } from '../../core/storage.js';
 import { esc } from '../battle/ui.js';
@@ -25,7 +25,7 @@ export default function () {
       </div>
       <div class="ref-filters">
         <button class="chip" data-flag="rental" aria-pressed="false">有租借碼</button>
-        <button class="chip" data-flag="points" aria-pressed="false">有能力點數</button>
+        <button class="chip" data-flag="points" aria-pressed="false">有努力值</button>
       </div>
       <div class="ref-common" data-ref="common"></div>
       <p class="rank-status" data-ref="status">載入參考隊伍…</p>
@@ -72,7 +72,7 @@ export default function () {
         </span>`).join('')}</div>
       <div class="rcard-meta">
         ${t.rentalCode ? `<button class="rental" data-act="rental">租借碼 <b>${t.rentalCode}</b></button>` : '<span class="rental is-none">無租借碼</span>'}
-        ${t.hasPoints ? '<span class="tag">有能力點數</span>' : ''}
+        ${t.hasPoints ? '<span class="tag">有努力值</span>' : ''}
         <span class="rcard-links">
           ${t.paste ? `<a href="${t.paste}" target="_blank" rel="noopener">Pokepaste ↗</a>` : ''}
           ${t.source ? `<a href="${esc(t.source)}" target="_blank" rel="noopener">來源 ↗</a>` : ''}
@@ -192,12 +192,13 @@ export default function () {
       }
       if (act === 'save') {
         btn.disabled = true;
-        // 有 Pokepaste 用完整配置（含能力點數），沒有就只用寶可夢與道具
+        // 有 Pokepaste 用完整配置（含努力值），沒有就只用寶可夢與道具
         const members = t.paste
           ? (await loadPaste(t.paste)).members
           : await Promise.all(t.mons.map((name, i) => memberFromLimitless({ name, item: t.items[i] })));
-        const team = newTeam((t.description || t.id).slice(0, 40), members);
+        const team = await fillTeamFromLadder(newTeam((t.description || t.id).slice(0, 40), members));
         team.source = t.paste || t.source;
+        if (t.rentalCode) team.code = t.rentalCode; // 租借碼一起帶過去（我的隊伍裡叫隊伍碼）
         saveTeam(team);
         btn.disabled = false;
         toast(`已加入我的隊伍　<a href="#/teams/mine/${team.id}">編輯</a>`);

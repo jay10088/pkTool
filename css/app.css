@@ -1475,7 +1475,7 @@ tr.is-top .col-rank {
   margin-top: 12px;
 }
 
-/* 配點表 */
+/* 努力值表 */
 .spread-table {
   width: 100%;
   border-collapse: collapse;
@@ -2436,6 +2436,16 @@ a.chip {
   margin: 12px 0;
 }
 
+.mine-tools-top {
+  margin: 10px 0 0;
+}
+
+.mine-tools .chip[aria-expanded="true"] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
 .import-box textarea {
   width: 100%;
   padding: 10px;
@@ -2615,136 +2625,141 @@ a.chip {
   margin-top: 8px;
 }
 
-/* 套用天梯常見配置：各項各自挑選 */
-.usage-panel {
-  margin-top: 12px;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg);
+/* 編輯隊伍：天梯常見選項直接列在各欄位下（點一下套用，也可以自己輸入） */
+.slot-source {
+  margin: 10px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
 }
 
-.usage-top {
+.slot-field {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.usage-top small {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-.usage-panel .hint {
-  margin: 6px 0 0;
-}
-
-.usage-sec {
-  margin: 12px 0 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-
-.usage-sec legend {
-  padding: 0;
-  margin-bottom: 6px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-
-.usage-sec legend small {
-  font-weight: normal;
-  margin-left: 6px;
-}
-
-.usage-opts {
+.pick-row {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.usage-opt {
-  position: relative;
+.pick-row:empty {
+  display: none;
+}
+
+.pick {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   max-width: 100%;
-  padding: 4px 10px;
+  min-height: 32px;
+  padding: 3px 10px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
+  color: var(--text);
+  font: inherit;
   font-size: 0.82rem;
   cursor: pointer;
 }
 
-.usage-opt input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.usage-opt:has(input:checked) {
+.pick[aria-pressed="true"] {
   border-color: var(--primary);
   background: var(--primary-soft);
   color: var(--primary-dark);
   font-weight: 700;
 }
 
-.usage-opt:has(input:disabled) {
+.pick:disabled {
   opacity: 0.45;
   cursor: default;
 }
 
-.usage-opt:has(input:focus-visible) {
-  outline: 2px solid var(--primary);
-  outline-offset: 1px;
+.pick.pick-more {
+  border-style: dashed;
+  color: var(--primary-dark);
 }
 
-.usage-opt.is-none {
+/* 招式的 ▾ 佔整列 */
+.pick-moves .pick-more {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+.pick.is-none {
   border-style: dashed;
   color: var(--text-muted);
 }
 
-.usage-opt small {
+.pick small,
+.pick em {
   font-weight: normal;
+  font-style: normal;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
-.usage-opt img {
+.pick em {
+  font-size: 0.7rem;
+}
+
+.pick img {
   margin: -4px 0;
 }
 
-.usage-sub {
-  font-size: 0.7rem;
-  font-weight: normal;
-  color: var(--text-muted);
-}
-
-/* 招式：一行一個，使用率靠右 */
-.usage-moves {
+/* 招式：一行兩個，使用率靠右 */
+.pick-moves {
   display: grid;
-  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.usage-moves .usage-opt {
-  display: flex;
+.pick-moves .pick {
   border-radius: 10px;
-  padding: 6px 10px;
+  padding: 4px 8px;
 }
 
-.usage-move-name {
+.pick-moves .pick span {
   flex: 1;
   min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
 }
 
-/* 能力點數：表格，點整列套用 */
-.usage-spreads {
+/* 自動帶入（天梯第一名）的欄位：標籤＋虛線框，改過就消失 */
+.auto-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #fff3cd;
+  color: #8a6100;
+  font-size: 0.68rem;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+.auto-tag[hidden] {
+  display: none;
+}
+
+.slot-fields input.is-auto,
+.nature-btn.is-auto {
+  border-style: dashed;
+  border-color: #e0b84a;
+  background: #fffbea;
+}
+
+.pick-row.is-auto .pick[aria-pressed="true"] {
+  border-style: dashed;
+}
+
+/* 努力值：常見組合表，點整列套用 */
+.pick-spreads {
   width: 100%;
+  margin-top: 8px;
   border-collapse: collapse;
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
@@ -2753,7 +2768,14 @@ a.chip {
   overflow: hidden;
 }
 
-.usage-spreads th {
+.pick-spreads caption {
+  text-align: left;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding-bottom: 4px;
+}
+
+.pick-spreads th {
   padding: 6px 2px;
   font-weight: 600;
   font-size: 0.7rem;
@@ -2762,48 +2784,31 @@ a.chip {
   white-space: nowrap;
 }
 
-.usage-spreads td {
-  padding: 6px 2px;
+.pick-spreads td {
+  padding: 7px 2px;
   border-top: 1px solid var(--border);
   text-align: center;
   font-weight: 700;
 }
 
-.usage-spreads td.is-zero {
+.pick-spreads td.is-zero {
   color: var(--text-muted);
   font-weight: normal;
   opacity: 0.6;
 }
 
-.usage-spreads td.usage-spread-pct {
+.pick-spreads td:last-child {
   font-weight: normal;
   color: var(--text-muted);
-  text-align: right;
-  padding-right: 8px;
 }
 
-.usage-spreads td:first-child {
-  width: 24px;
-}
-
-.usage-spreads input {
-  margin: 0;
-  accent-color: var(--primary);
-}
-
-.usage-spreads tbody tr {
+.pick-spreads tbody tr {
   cursor: pointer;
 }
 
-.usage-spreads tbody tr:has(input:checked) td {
+.pick-spreads tbody tr[aria-selected="true"] td {
   background: var(--primary-soft);
   color: var(--primary-dark);
-}
-
-.usage-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 14px;
 }
 
 .slot-fields {
@@ -3555,11 +3560,45 @@ button.egg-cell.is-saving {
 }
 
 /* 蛋種：移到最下方／回到最上方 */
-.egg-jump {
+/* 右下角浮動鈕：上面重新整理、下面移到最下方 */
+.egg-fab {
   position: fixed;
   right: 16px;
   bottom: calc(20px + env(safe-area-inset-bottom));
   z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.egg-refresh {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--primary-dark);
+  font-size: 1.3rem;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(27, 94, 32, 0.2);
+  cursor: pointer;
+}
+
+.egg-refresh:active {
+  background: var(--primary-soft);
+}
+
+.egg-refresh.is-loading {
+  animation: egg-spin 0.8s linear infinite;
+  cursor: default;
+}
+
+@keyframes egg-spin {
+  to { transform: rotate(360deg); }
+}
+
+.egg-jump {
   width: 48px;
   height: 48px;
   border: 0;
@@ -3581,7 +3620,648 @@ button.egg-cell.is-saving {
 }
 
 @media (min-width: 760px) {
-  .egg-jump {
+  .egg-fab {
     right: calc(50% - 360px + 16px);
   }
+}
+
+/* 編輯隊伍：性格（按鈕＋5×5 性格表） */
+.slot-nature {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slot-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.nature-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nature-btn::after {
+  content: '▾';
+  color: var(--text-muted);
+}
+
+.nature-btn[aria-expanded="true"]::after {
+  content: '▴';
+}
+
+.nature-btn small {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.nature-more {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.nature-empty {
+  color: var(--text-muted);
+}
+
+.nature-grid[hidden] {
+  display: none;
+}
+
+.nature-grid table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  table-layout: fixed;
+}
+
+.nature-grid th {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.nature-grid thead th:first-child {
+  width: 2.8em;
+}
+
+.nature-grid tbody th {
+  text-align: right;
+  padding-right: 2px;
+}
+
+.nature-grid td {
+  padding: 0;
+}
+
+.nature-grid button {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 1px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.nature-grid button.is-neutral {
+  background: var(--bg);
+  color: var(--text-muted);
+}
+
+.nature-grid button[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+/* 使用率：「其他」列（只列前幾名時剩下的比例） */
+.usage-list li.is-other,
+.spread-table tr.is-other td {
+  color: var(--text-muted);
+}
+
+.usage-list li.is-other .usage-fill,
+.spread-table tr.is-other .usage-fill {
+  background: #b7c4b8;
+}
+
+.spread-table tr.is-other td:first-child {
+  text-align: left;
+  font-size: 0.8rem;
+}
+
+/* 我的隊伍：整隊預覽（橫向名牌）
+   能力：左上名字、左下特性道具性格，右邊招式；狀態：名字下面整排六項能力值 */
+.plate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plate {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "head moves"
+    "info moves"
+    "stats stats";
+  align-content: start;
+  column-gap: 10px;
+  padding: 0 10px 8px 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--primary-soft) 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.plate-head { grid-area: head; }
+.plate-info { grid-area: info; min-width: 0; }
+.plate-moves { grid-area: moves; }
+.plate-stats { grid-area: stats; }
+
+/* 狀態：名字那條可以佔整列（不跟招式分欄），長名字不會被截斷 */
+.plate-overlay[data-view="stats"] .plate {
+  grid-template-areas:
+    "head head"
+    "stats stats";
+}
+
+.plate-overlay[data-view="stats"] .plate-head {
+  justify-self: start;
+  max-width: 100%;
+  padding-right: 14px;
+}
+
+.plate-overlay[data-view="ability"] .plate-stats,
+.plate-overlay[data-view="stats"] .plate-info,
+.plate-overlay[data-view="stats"] .plate-moves {
+  display: none;
+}
+
+.plate-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  margin-bottom: 4px;
+  padding: 0 8px 0 2px;
+  border-radius: 14px 0 14px 0;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.plate-head > img {
+  margin: -8px -4px -4px 0;
+  flex: none;
+}
+
+.plate-head b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+.plate-types {
+  display: flex;
+  gap: 2px;
+  flex: none;
+}
+
+.plate-types .type-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.plate-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  margin: 0;
+  padding-left: 12px;
+  font-size: 0.85rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.plate-line img {
+  margin: -4px 0 -4px -4px;
+  flex: none;
+}
+
+.plate-nature small {
+  margin-left: 2px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.plate-empty {
+  color: var(--text-muted);
+}
+
+.plate-moves {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 0 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.plate-moves li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  font-size: 0.85rem;
+}
+
+.plate-moves li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plate-moves li.plate-empty {
+  padding-left: 24px;
+}
+
+/* 狀態：兩欄三列（左 HP／攻擊／防禦，右 特攻／特防／速度） */
+.plate-stats {
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: 14px;
+  margin: 0;
+  padding: 2px 0 0 12px;
+  font-size: 0.82rem;
+}
+
+.plate-stats > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+}
+
+.plate-stats dt {
+  flex: 0 0 3.6em;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.plate-stats dt i {
+  margin-left: 1px;
+  font-style: normal;
+  font-size: 0.65rem;
+}
+
+.plate-stats dt i.is-up { color: #e05a3a; }
+.plate-stats dt i.is-down { color: #3a7be0; }
+
+.plate-stats dd {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.plate-stats dd b {
+  flex: 0 0 2.2em;
+  text-align: right;
+}
+
+.plate-meter {
+  flex: 1;
+  height: 4px;
+  min-width: 16px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.plate-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--primary);
+}
+
+.plate-pts {
+  flex: 0 0 1.4em;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+.plate-no {
+  position: absolute;
+  right: 8px;
+  bottom: -6px;
+  font-size: 2.2rem;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--primary);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* 能力／狀態 切換 */
+.plate-tabs {
+  flex: none;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.plate-tabs button {
+  min-height: 28px;
+  padding: 0 12px;
+}
+
+/* 隊伍碼（隊伍名稱下方） */
+.team-code {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.team-code input {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+}
+
+.team-code input::placeholder {
+  letter-spacing: 0;
+}
+
+/* 整隊預覽：全螢幕覆蓋 */
+html.has-overlay,
+body.has-overlay {
+  overflow: hidden;
+}
+
+.plate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.plate-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap; /* 直向窄螢幕：隊伍碼換到第二行 */
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 12px;
+  background: var(--primary);
+  color: #fff;
+}
+
+.plate-team {
+  flex: 1 1 90px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+}
+
+.plate-code {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--primary-dark);
+  font: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.plate-code small {
+  font-weight: normal;
+  font-size: 0.7rem;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+.plate-close {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.plate-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto; /* 縮到下限還放不下時才捲動 */
+  padding: 8px 10px 10px;
+}
+
+/* 預覽固定兩欄三列：直式是兩欄的直向小卡，橫式是兩欄的橫向名牌 */
+.plate-body .plate-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 auto;
+}
+
+/* 版面依「實際呈現的寬高」切換（JS 依螢幕與是否旋轉加上 class）：
+   is-rotated：手機直拿時把整個預覽轉 90°，橫拿手機看就是橫式
+   is-wide：寬度夠 → 兩欄三列；is-compact：高度矮 → 名牌縮緊 */
+.plate-overlay.is-rotated {
+  inset: auto;
+  top: 0;
+  left: 0;
+  width: var(--plate-h, 100vh);
+  height: var(--plate-w, 100vw);
+  transform-origin: top left;
+  transform: rotate(-90deg) translateX(-100%); /* 綠色標題列在左邊：手機往右轉著看 */
+}
+
+.plate-rotate {
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.plate-rotate[hidden] {
+  display: none;
+}
+
+/* 窄：第一行 隊伍名稱・能力／狀態・關閉，隊伍碼換到第二行 */
+.plate-overlay:not(.is-wide) .plate-code {
+  order: 4;
+}
+
+/* 寬：橫向名牌兩欄三列，跟遊戲內一樣 */
+.plate-overlay.is-wide .plate-grid {
+  max-width: 1100px;
+}
+
+/* 窄（直式）：每張是直向小卡（名字 → 特性道具性格 → 招式；狀態是六項一行一個） */
+.plate-overlay:not(.is-wide) .plate {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "info"
+    "moves";
+  padding: 0 0 6px;
+}
+
+.plate-overlay:not(.is-wide)[data-view="stats"] .plate {
+  grid-template-areas:
+    "head"
+    "stats";
+}
+
+.plate-overlay:not(.is-wide) .plate-head {
+  justify-self: stretch;
+  min-height: 34px;
+  margin-bottom: 2px;
+  padding-right: 6px;
+  border-radius: 14px 14px 0 0;
+}
+
+.plate-overlay:not(.is-wide) .plate-head > img {
+  width: 40px;
+  height: 40px;
+}
+
+.plate-overlay:not(.is-wide) .plate-head b {
+  font-size: 0.85rem;
+}
+
+.plate-overlay:not(.is-wide) .plate-types .type-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.plate-overlay:not(.is-wide) .plate-line {
+  min-height: 21px;
+  padding: 0 8px;
+  font-size: 0.78rem;
+}
+
+.plate-overlay:not(.is-wide) .plate-moves {
+  padding: 2px 8px 0;
+  border-top: 1px dashed var(--border);
+  margin-top: 2px;
+}
+
+.plate-overlay:not(.is-wide) .plate-moves li {
+  min-height: 21px;
+  gap: 4px;
+  font-size: 0.78rem;
+}
+
+.plate-overlay:not(.is-wide) .plate-moves .type-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.plate-overlay:not(.is-wide) .plate-stats {
+  grid-auto-flow: row;
+  grid-template-rows: none;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 2px 8px 0;
+  font-size: 0.76rem;
+}
+
+.plate-overlay:not(.is-wide) .plate-stats > div {
+  min-height: 20px;
+}
+
+.plate-overlay:not(.is-wide) .plate-stats dt {
+  flex-basis: 3.2em;
+}
+
+.plate-overlay:not(.is-wide) .plate-no {
+  font-size: 1.8rem;
+}
+
+/* 高度矮（橫式手機）：名牌縮緊，盡量一頁看完 */
+.plate-overlay.is-compact .plate-bar {
+  padding: 4px 12px;
+}
+
+.plate-overlay.is-compact .plate-stats > div {
+  min-height: 21px;
+  font-size: 0.78rem;
+}
+
+.plate-overlay.is-compact .plate-body {
+  padding: 6px 10px 10px;
+}
+
+.plate-overlay.is-compact .plate-grid {
+  gap: 6px;
+}
+
+.plate-overlay.is-compact .plate-head {
+  min-height: 32px;
+}
+
+.plate-overlay.is-compact .plate-head > img {
+  width: 40px;
+  height: 40px;
+}
+
+.plate-overlay.is-compact .plate-line,
+.plate-overlay.is-compact .plate-moves li {
+  min-height: 21px;
+  font-size: 0.8rem;
+}
+
+.plate-overlay.is-compact .plate-moves {
+  padding-top: 4px;
 }
